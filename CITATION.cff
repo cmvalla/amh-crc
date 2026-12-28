@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "AMH-CRC: Finite-Sample Asymmetric Multi-Head Conformal Risk Control for Selective Abstention"
+message: "If you use this software or paper, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Valla"
+    given-names: "Carlo Maria"
+    affiliation: "Go Reply"
+date-released: "2026-12-28"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/cmvalla/amh-crc"
+keywords:
+  - conformal risk control
+  - selective classification
+  - multi-head abstention
+  - asymmetric cost-sensitive learning
+  - finite-sample guarantees
+  - multi-label NLP
