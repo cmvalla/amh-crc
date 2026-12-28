@@ -22,7 +22,11 @@ import numpy as np
 
 from amh_crc_core import (
     accept_amh_crc,
+    accept_bonferroni_asym_crc,
+    accept_symmetric_fw_crc,
     calibrate_amh_crc,
+    calibrate_bonferroni_asym_crc,
+    calibrate_symmetric_fw_crc,
     evaluate_acceptance_rule,
     fit_miscalibration_weights,
 )
@@ -84,7 +88,9 @@ def run_benchmark() -> Dict[str, List[Dict[str, float]]]:
         acc_metrics: Dict[str, List[Dict[str, float]]] = {
             "naive_per_head": [],
             "bonferroni_exact": [],
+            "bonferroni_asym_crc": [],
             "joint_max_score_sym": [],
+            "symmetric_fw_crc": [],
             "amh_crc_uniform": [],
             "amh_crc_weighted": [],
         }
@@ -115,6 +121,11 @@ def run_benchmark() -> Dict[str, List[Dict[str, float]]]:
                 m_bonf = (sets_bonf.sum(axis=2) == 1) & (~sets_bonf[:, :, 2])
             acc_metrics["bonferroni_exact"].append(evaluate_acceptance_rule(m_bonf, te_p, te_y, 2, w_crit, w_benign))
 
+            # 2b) Bonferroni Asymmetric CRC (single-change ablation: Elkan score + Bonferroni alpha/Q)
+            lams_ba = calibrate_bonferroni_asym_crc(ca_p, ca_y, alpha, 2, w_crit, w_benign)
+            m_ba = accept_bonferroni_asym_crc(te_p, lams_ba, 2, w_crit, w_benign)
+            acc_metrics["bonferroni_asym_crc"].append(evaluate_acceptance_rule(m_ba, te_p, te_y, 2, w_crit, w_benign))
+
             # 3) Unnormalized Joint Max-Score Conformal (symmetric)
             k_joint = int(np.ceil((n_cal + 1) * (1.0 - alpha)))
             if k_joint > n_cal:
@@ -124,6 +135,11 @@ def run_benchmark() -> Dict[str, List[Dict[str, float]]]:
                 sets_joint = (1.0 - te_p) <= q_joint
                 m_joint = (sets_joint.sum(axis=2) == 1) & (~sets_joint[:, :, 2])
             acc_metrics["joint_max_score_sym"].append(evaluate_acceptance_rule(m_joint, te_p, te_y, 2, w_crit, w_benign))
+
+            # 3b) Symmetric FW-CRC (single-change ablation: direct selective FW-CRC with symmetric costs)
+            lam_sym_crc = calibrate_symmetric_fw_crc(ca_p, ca_y, alpha, 2)
+            m_sym_crc = accept_symmetric_fw_crc(te_p, lam_sym_crc, 2)
+            acc_metrics["symmetric_fw_crc"].append(evaluate_acceptance_rule(m_sym_crc, te_p, te_y, 2, w_crit, w_benign))
 
             # 4) Uniform FW-AMH-CRC (v_q = 1)
             v_unif = np.ones(Q, dtype=np.float64)

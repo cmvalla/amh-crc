@@ -1,5 +1,6 @@
-numpy>=1.26.0
-torch>=2.3.0
-transformers>=4.48.0
-huggingface-hub>=0.26.0
-pytest>=8.0.0
+numpy>=1.24
+torch>=2.1
+transformers>=4.48
+huggingface_hub>=0.25
+matplotlib>=3.8
+pytest>=8.0

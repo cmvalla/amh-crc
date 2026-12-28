@@ -1,51 +1,70 @@
 # AMH-CRC: Finite-Sample Asymmetric Multi-Head Conformal Risk Control for Selective Abstention
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Lean 4 Verified](https://img.shields.io/badge/Lean%204.37.1-0%20sorry-brightgreen.svg)](formal/AmhCrcProofs.lean)
+[![Version](https://img.shields.io/badge/Version-1.1.0-brightgreen.svg)](CITATION.cff)
+[![Lean 4](https://img.shields.io/badge/Lean%204.37.1-0%20sorry-success.svg)](formal/AmhCrcProofs.lean)
 
-Self-contained reference implementation, proofs, and reproducible benchmarks for **AMH-CRC** (*Asymmetric Multi-Head Conformal Risk Control*), a distribution-free post-hoc selective abstention framework for multi-head classifiers under asymmetric error costs and arbitrary cross-head dependence.
+**Author:** Carlo Maria Valla (Go Reply)
 
-See the full manuscript in **[PAPER.md](PAPER.md)**.
+Official reproducible research code, machine-checked Lean 4 proofs, vector figures, and full paper ([`PAPER.md`](PAPER.md)) for **AMH-CRC** (*Asymmetric Multi-Head Conformal Risk Control*), a distribution-free finite-sample framework for selective abstention in correlated multi-head classifiers under asymmetric error costs.
 
-## Key Results
+---
 
-| Experiment | Regime | Baseline | **AMH-CRC (Ours)** |
-| :--- | :--- | :--- | :--- |
-| **Monte Carlo ($Q=100, n_{\text{cal}}=61, \alpha=10\%$)** | Correlated 3-class heads | Naive: `19.18%` risk *(violates)*; Bonferroni: `0.00%` cov *(vacuous)*; Joint Sym.: `52.63%` cov | **`9.25% <= 10%` risk**, **`84.05%` cov** (`+31.42 pp` vs Sym.) |
-| **Heterogeneous Miscalibration ($Q=100, n_{\text{cal}}=500$)** | 30% overconfident heads ($T_q=0.30$) | AMH-Uniform: `35.13%` cov | **AMH-MiscalWeighted: `72.10%` cov** (**`+36.97 pp`**) at `9.83% <= 10%` risk |
-| **ContractNLI-Long ($Q=17, n_{\text{cal}}=61, \alpha=5\%$)** | Full NDAs, raw exchangeable softmax | Bonferroni: `0.00%` cov; Joint Sym.: `0.19%` cov; Pure Elkan: `11.38%` risk *(violates)* | **`40.08%` cov** (`+39.89 pp` vs Sym.), **`1.53% <= 5%` risk**, **`0` critical leaks** |
-| **GoEmotions ($Q=28, n_{\text{cal}}=1,000, n_{\text{test}}=5,427$)** | Binary multi-label, raw softmax | Naive: `36.83%` risk *(violates)*; Pure Elkan: `11.04%` risk *(violates)*; Bonf.: `40.58%` cov | **`60.91%` cov** (`+20.33 pp` vs Bonf.), **`3.76% <= 5%` risk**, `99.77%` sel. acc |
+## Core Theoretical & Empirical Highlights (`v1.1.0`)
 
-## Quick Start
+- **Theorem 1a (Exact Finite-Sample Risk Control):** Guarantees $\mathbb{E}[L_{\text{FW}}(X_{n+1}, Y_{n+1}; \hat{\lambda})] \le \alpha$ under arbitrary unknown cross-head dependence via an exact single-sweep $O(n_{\text{cal}} Q \log(n_{\text{cal}} Q))$ calibration algorithm (`calibrate_amh_crc`).
+- **Theorem 1b (Tightness Lower Bound):** Proves non-conservativity $\mathbb{E}[L_{\text{FW}}(X_{n+1}, Y_{n+1}; \hat{\lambda})] \ge \alpha - \frac{2B}{n+1}$ under continuous non-tied scores.
+- **Theorem 2 ($Q$-Independent Non-Vacuity):** Remains non-vacuous for all $n_{\text{cal}} \ge B/\alpha - 1$ regardless of $Q$ (whereas exact Bonferroni is vacuous for all $n_{\text{cal}} < Q B/\alpha - 1$).
+- **Corollary 1 (Chernoff–KL PAC-AMH-CRC):** High-probability $(1-\delta)$ RCPS extension that stays non-vacuous even at $n_{\text{cal}}=61, \alpha=0.05, \delta=0.05$, keeping the 95th-percentile risk strictly below $\alpha$ across all three real benchmarks.
+- **Lean 4.37.1 Formal Verification (`0 sorry`):** [`formal/AmhCrcProofs.lean`](formal/AmhCrcProofs.lean) mechanically verifies Lemma 1, dense rational left-continuity on $\mathbb{Q}_{\ge 0}$, permutation invariance (`List.Perm`), single-sweep soundness & optimality, Theorem 2, and Proposition 1 with zero external dependencies.
+
+### Summary of Real-World Results (500 Exchangeable Re-Splits, Raw Softmax)
+
+| Benchmark | Heads / Classes | Target $\alpha$ | Symmetric FW-CRC *(1-change)* | AMH-CRC Miscal-Weighted *(Ours)* | PAC-AMH-CRC *(1-δ=0.95)* |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **ContractNLI-Long** (3 seeds) | $Q=17, K=3$ | `0.05` | `5.60%` cov (`1.35%` risk) | **`42.03%` cov** (`4.55%` risk) | `5.03%` cov (`p95 = 0.16% ≤ 5%`) |
+| **ContractNLI-Long** (3 seeds) | $Q=17, K=3$ | `0.10` | `9.89%` cov (`3.11%` risk) | **`57.35%` cov** (`9.86%` risk) | `34.48%` cov (`p95 = 7.35% ≤ 10%`) |
+| **HelpSteer2** ($n_{\text{test}}=4{,}000$) | $Q=5, K=5$ | `0.05` | `4.41%` cov (`0.33%` risk) | **`71.58%` cov** (`4.92%` risk) | `61.16%` cov (`p95 = 4.27% ≤ 5%`) |
+| **HelpSteer2** ($n_{\text{test}}=4{,}000$) | $Q=5, K=5$ | `0.10` | `8.83%` cov (`0.61%` risk) | **`93.87%` cov** (`10.06%` risk) | `85.87%` cov (`p95 = 9.30% ≤ 10%`) |
+| **GoEmotions** ($n_{\text{test}}=5{,}427$) | $Q=28, K=2$ | `0.05` | `62.61%` cov (`4.98%` risk) | **`63.44%` cov** (`4.99%` risk; `+24.65 pp` vs Bonf) | `54.29%` cov (`p95 = 4.55% ≤ 5%`) |
+
+---
+
+## Reproducing All Experiments & Proofs
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Run unit tests for mathematical invariants & fail-fast guards
-pytest -q test_amh_crc.py
+# 1. Deterministic unit tests (9 tests incl. brute-force equivalence & PAC-RCPS)
+pytest -v test_amh_crc.py
 
-# 2. Experiment 1: Correlated Multi-Head Monte Carlo (Q in {5, 17, 50, 100}, 200 trials, CPU ~15s)
+# 2. Machine-checked Lean 4 formal proofs (zero sorry, zero dependencies)
+lean formal/AmhCrcProofs.lean
+
+# 3. Synthetic Monte Carlo (Exp 1) & Heterogeneous Miscalibration Stress Test (Exp 2)
 python exp1_monte_carlo.py
-
-# 3. Experiment 2: Heterogeneous Per-Head Miscalibration Stress Test (200 trials, CPU ~15s)
 python exp2_miscalibration_stress.py
 
-# 4. Experiment 3: Real Multi-Head NLP Benchmarks (ContractNLI-Long Q=17 + GoEmotions Q=28)
+# 4. Real Multi-Head NLP Benchmarks (Exp 3: ContractNLI-Long + GoEmotions; Exp 4: HelpSteer2)
 python exp3_real_datasets_amh_crc.py
+python exp4_helpsteer2_amh_crc.py
+
+# 5. Regenerate vector SVG/PNG figures
+python generate_figures.py
 ```
 
-## Repository Contents
-
-- `formal/AmhCrcProofs.lean` — Machine-checked **Lean 4.37.1** formal proofs (`0 sorry`, zero external dependencies) verifying Lemma 1, Theorem 1 core finite-sample inequality, Theorem 2 non-vacuity vs. Bonferroni, and Proposition 1 (`lean formal/AmhCrcProofs.lean`).
-- `amh_crc_core.py` — Exact single-sweep $O(n_{\text{cal}} Q \log(n_{\text{cal}} Q))$ left-continuous AMH-CRC calibration (`calibrate_amh_crc`), acceptance (`accept_amh_crc`), Elkan Bayes risk scores, and train-only `fit_miscalibration_weights`.
-- `test_amh_crc.py` — Deterministic unit tests for Theorem 1/2 boundary conditions and fail-fast invariants.
-- `exp1_monte_carlo.py` & `exp1_monte_carlo_results.json` — Correlated-head Monte Carlo verification.
-- `exp2_miscalibration_stress.py` & `exp2_miscalibration_results.json` — Heterogeneous miscalibration stress test.
-- `exp3_real_datasets_amh_crc.py` & `exp3_real_datasets_results.json` — Real-world multi-head NLP benchmarks (`ContractNLI-Long` + `GoEmotions`).
-- `PAPER.md` — Full paper with proofs of Lemma 1, Theorem 1, Theorem 2, and Proposition 1.
-- `CITATION.cff` — Standard citation metadata (GitHub / Zenodo compatible).
+---
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) or use GitHub's **"Cite this repository"** button.
+If you use this work, please cite [`CITATION.cff`](CITATION.cff):
+
+```bibtex
+@software{valla2026amhcrc,
+  author  = {Valla, Carlo Maria},
+  title   = {AMH-CRC: Finite-Sample Asymmetric Multi-Head Conformal Risk Control for Selective Abstention},
+  year    = {2026},
+  version = {1.1.0},
+  url     = {https://github.com/cmvalla/amh-crc}
+}
+```

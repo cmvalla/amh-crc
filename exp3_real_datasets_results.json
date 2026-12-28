@@ -1,169 +1,1913 @@
 {
-  "elapsed_s": 609.9,
+  "elapsed_s": 1505.4,
   "contractnli_long_Q17": {
     "dataset": "ContractNLI-Long",
     "Q": 17,
+    "K": 3,
+    "seeds": [
+      42,
+      1337,
+      2026
+    ],
     "n_cal": 61,
     "n_test": 123,
-    "temperature_scaling": "none (strictly exchangeable raw softmax)",
-    "results": {
+    "agg_3seed_500resplits": {
       "alpha_0.05": {
         "naive_per_head": {
-          "fw_asym_risk": 0.04634146341463415,
-          "avg_asym_risk": 0.0028120516499282634,
-          "doc_crit_leak_rate": 0.04065040650406504,
-          "per_head_coverage": 0.26255380200860834,
-          "selective_acc": 0.9107468123861566,
-          "crit_leaks": 5.0
+          "fw_asym_risk_mean_pct": 2.85,
+          "fw_asym_risk_seed_std_pct": 0.27,
+          "fw_asym_risk_p95_mean_pct": 7.2,
+          "per_head_cov_mean_pct": 22.23,
+          "per_head_cov_seed_std_pct": 0.76,
+          "selective_acc_mean_pct": 91.62,
+          "doc_crit_leak_mean_pct": 2.35
         },
         "bonferroni_exact": {
-          "fw_asym_risk": 0.0,
-          "avg_asym_risk": 0.0,
-          "doc_crit_leak_rate": 0.0,
-          "per_head_coverage": 0.0,
-          "selective_acc": 1.0,
-          "crit_leaks": 0.0,
-          "vacuous": true
+          "fw_asym_risk_mean_pct": 0.0,
+          "fw_asym_risk_seed_std_pct": 0.0,
+          "fw_asym_risk_p95_mean_pct": 0.0,
+          "per_head_cov_mean_pct": 0.0,
+          "per_head_cov_seed_std_pct": 0.0,
+          "selective_acc_mean_pct": 100.0,
+          "doc_crit_leak_mean_pct": 0.0
+        },
+        "bonferroni_asym_crc": {
+          "fw_asym_risk_mean_pct": 0.0,
+          "fw_asym_risk_seed_std_pct": 0.0,
+          "fw_asym_risk_p95_mean_pct": 0.0,
+          "per_head_cov_mean_pct": 0.0,
+          "per_head_cov_seed_std_pct": 0.0,
+          "selective_acc_mean_pct": 100.0,
+          "doc_crit_leak_mean_pct": 0.0
         },
         "joint_max_score_sym": {
-          "fw_asym_risk": 0.0,
-          "avg_asym_risk": 0.0,
-          "doc_crit_leak_rate": 0.0,
-          "per_head_coverage": 0.001912960306073649,
-          "selective_acc": 1.0,
-          "crit_leaks": 0.0
+          "fw_asym_risk_mean_pct": 0.0,
+          "fw_asym_risk_seed_std_pct": 0.01,
+          "fw_asym_risk_p95_mean_pct": 0.01,
+          "per_head_cov_mean_pct": 0.1,
+          "per_head_cov_seed_std_pct": 0.08,
+          "selective_acc_mean_pct": 99.05,
+          "doc_crit_leak_mean_pct": 0.0
         },
-        "elkan_uncontrolled_R50": {
-          "fw_asym_risk": 0.11382113821138211,
-          "avg_asym_risk": 0.008359636537541846,
-          "doc_crit_leak_rate": 0.0975609756097561,
-          "per_head_coverage": 0.6394069823051172,
-          "selective_acc": 0.7860882572924458,
-          "crit_leaks": 12.0
+        "symmetric_fw_crc": {
+          "fw_asym_risk_mean_pct": 1.35,
+          "fw_asym_risk_seed_std_pct": 1.11,
+          "fw_asym_risk_p95_mean_pct": 3.68,
+          "per_head_cov_mean_pct": 5.6,
+          "per_head_cov_seed_std_pct": 0.24,
+          "selective_acc_mean_pct": 95.25,
+          "doc_crit_leak_mean_pct": 1.28
         },
         "amh_crc_uniform": {
-          "fw_asym_risk": 0.030406504065040647,
-          "avg_asym_risk": 0.0022859875657580105,
-          "doc_crit_leak_rate": 0.016260162601626018,
-          "per_head_coverage": 0.39550454328072693,
-          "selective_acc": 0.8295042321644498,
-          "crit_leaks": 2.0,
-          "lambda_hat": 0.011489
+          "fw_asym_risk_mean_pct": 4.56,
+          "fw_asym_risk_seed_std_pct": 0.48,
+          "fw_asym_risk_p95_mean_pct": 9.68,
+          "per_head_cov_mean_pct": 36.74,
+          "per_head_cov_seed_std_pct": 11.18,
+          "selective_acc_mean_pct": 83.71,
+          "doc_crit_leak_mean_pct": 3.35
         },
         "amh_crc_miscal_weighted": {
-          "fw_asym_risk": 0.015284552845528454,
-          "avg_asym_risk": 0.0015208034433285508,
-          "doc_crit_leak_rate": 0.0,
-          "per_head_coverage": 0.40076518412242945,
-          "selective_acc": 0.8102625298329356,
-          "crit_leaks": 0.0,
-          "lambda_hat": 0.010712
+          "fw_asym_risk_mean_pct": 4.55,
+          "fw_asym_risk_seed_std_pct": 0.42,
+          "fw_asym_risk_p95_mean_pct": 9.78,
+          "per_head_cov_mean_pct": 42.03,
+          "per_head_cov_seed_std_pct": 4.3,
+          "selective_acc_mean_pct": 79.46,
+          "doc_crit_leak_mean_pct": 3.01
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk_mean_pct": 0.06,
+          "fw_asym_risk_seed_std_pct": 0.0,
+          "fw_asym_risk_p95_mean_pct": 0.16,
+          "per_head_cov_mean_pct": 5.03,
+          "per_head_cov_seed_std_pct": 0.15,
+          "selective_acc_mean_pct": 96.95,
+          "doc_crit_leak_mean_pct": 0.0
         }
       },
       "alpha_0.10": {
         "naive_per_head": {
-          "fw_asym_risk": 0.14910569105691057,
-          "avg_asym_risk": 0.009363940698230513,
-          "doc_crit_leak_rate": 0.13821138211382114,
-          "per_head_coverage": 0.4490674318507891,
-          "selective_acc": 0.8445154419595314,
-          "crit_leaks": 17.0
+          "fw_asym_risk_mean_pct": 11.56,
+          "fw_asym_risk_seed_std_pct": 1.25,
+          "fw_asym_risk_p95_mean_pct": 16.7,
+          "per_head_cov_mean_pct": 41.56,
+          "per_head_cov_seed_std_pct": 0.58,
+          "selective_acc_mean_pct": 86.18,
+          "doc_crit_leak_mean_pct": 10.51
         },
         "bonferroni_exact": {
-          "fw_asym_risk": 0.0,
-          "avg_asym_risk": 0.0,
-          "doc_crit_leak_rate": 0.0,
-          "per_head_coverage": 0.0,
-          "selective_acc": 1.0,
-          "crit_leaks": 0.0,
-          "vacuous": true
+          "fw_asym_risk_mean_pct": 0.0,
+          "fw_asym_risk_seed_std_pct": 0.0,
+          "fw_asym_risk_p95_mean_pct": 0.0,
+          "per_head_cov_mean_pct": 0.0,
+          "per_head_cov_seed_std_pct": 0.0,
+          "selective_acc_mean_pct": 100.0,
+          "doc_crit_leak_mean_pct": 0.0
+        },
+        "bonferroni_asym_crc": {
+          "fw_asym_risk_mean_pct": 0.0,
+          "fw_asym_risk_seed_std_pct": 0.0,
+          "fw_asym_risk_p95_mean_pct": 0.0,
+          "per_head_cov_mean_pct": 0.0,
+          "per_head_cov_seed_std_pct": 0.0,
+          "selective_acc_mean_pct": 100.0,
+          "doc_crit_leak_mean_pct": 0.0
         },
         "joint_max_score_sym": {
-          "fw_asym_risk": 0.0,
-          "avg_asym_risk": 0.0,
-          "doc_crit_leak_rate": 0.0,
-          "per_head_coverage": 0.013390722142515544,
-          "selective_acc": 1.0,
-          "crit_leaks": 0.0
+          "fw_asym_risk_mean_pct": 0.18,
+          "fw_asym_risk_seed_std_pct": 0.15,
+          "fw_asym_risk_p95_mean_pct": 1.42,
+          "per_head_cov_mean_pct": 0.94,
+          "per_head_cov_seed_std_pct": 0.62,
+          "selective_acc_mean_pct": 97.91,
+          "doc_crit_leak_mean_pct": 0.17
         },
-        "elkan_uncontrolled_R50": {
-          "fw_asym_risk": 0.11382113821138211,
-          "avg_asym_risk": 0.008359636537541846,
-          "doc_crit_leak_rate": 0.0975609756097561,
-          "per_head_coverage": 0.6394069823051172,
-          "selective_acc": 0.7860882572924458,
-          "crit_leaks": 12.0
+        "symmetric_fw_crc": {
+          "fw_asym_risk_mean_pct": 3.11,
+          "fw_asym_risk_seed_std_pct": 1.28,
+          "fw_asym_risk_p95_mean_pct": 6.2,
+          "per_head_cov_mean_pct": 9.89,
+          "per_head_cov_seed_std_pct": 0.98,
+          "selective_acc_mean_pct": 94.25,
+          "doc_crit_leak_mean_pct": 2.98
         },
         "amh_crc_uniform": {
-          "fw_asym_risk": 0.08894308943089431,
-          "avg_asym_risk": 0.006513629842180774,
-          "doc_crit_leak_rate": 0.07317073170731707,
-          "per_head_coverage": 0.555714968914395,
-          "selective_acc": 0.7934595524956971,
-          "crit_leaks": 9.0,
-          "lambda_hat": 0.016747
+          "fw_asym_risk_mean_pct": 9.66,
+          "fw_asym_risk_seed_std_pct": 0.15,
+          "fw_asym_risk_p95_mean_pct": 17.58,
+          "per_head_cov_mean_pct": 55.57,
+          "per_head_cov_seed_std_pct": 6.49,
+          "selective_acc_mean_pct": 79.55,
+          "doc_crit_leak_mean_pct": 8.11
         },
         "amh_crc_miscal_weighted": {
-          "fw_asym_risk": 0.08113821138211383,
-          "avg_asym_risk": 0.006025824964131994,
-          "doc_crit_leak_rate": 0.06504065040650407,
-          "per_head_coverage": 0.5442372070779531,
-          "selective_acc": 0.7908611599297012,
-          "crit_leaks": 8.0,
-          "lambda_hat": 0.023521
+          "fw_asym_risk_mean_pct": 9.86,
+          "fw_asym_risk_seed_std_pct": 0.22,
+          "fw_asym_risk_p95_mean_pct": 18.1,
+          "per_head_cov_mean_pct": 57.35,
+          "per_head_cov_seed_std_pct": 3.71,
+          "selective_acc_mean_pct": 77.84,
+          "doc_crit_leak_mean_pct": 8.21
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk_mean_pct": 2.94,
+          "fw_asym_risk_seed_std_pct": 0.25,
+          "fw_asym_risk_p95_mean_pct": 7.35,
+          "per_head_cov_mean_pct": 34.48,
+          "per_head_cov_seed_std_pct": 6.37,
+          "selective_acc_mean_pct": 82.23,
+          "doc_crit_leak_mean_pct": 1.63
         }
       },
       "alpha_0.15": {
         "naive_per_head": {
-          "fw_asym_risk": 0.19203252032520327,
-          "avg_asym_risk": 0.01232902917264467,
-          "doc_crit_leak_rate": 0.17886178861788618,
-          "per_head_coverage": 0.5714968914395027,
-          "selective_acc": 0.8234309623430962,
-          "crit_leaks": 22.0
+          "fw_asym_risk_mean_pct": 18.25,
+          "fw_asym_risk_seed_std_pct": 1.1,
+          "fw_asym_risk_p95_mean_pct": 23.8,
+          "per_head_cov_mean_pct": 55.58,
+          "per_head_cov_seed_std_pct": 0.24,
+          "selective_acc_mean_pct": 82.86,
+          "doc_crit_leak_mean_pct": 16.96
         },
         "bonferroni_exact": {
-          "fw_asym_risk": 0.0,
-          "avg_asym_risk": 0.0,
-          "doc_crit_leak_rate": 0.0,
-          "per_head_coverage": 0.0,
-          "selective_acc": 1.0,
-          "crit_leaks": 0.0,
-          "vacuous": true
+          "fw_asym_risk_mean_pct": 0.0,
+          "fw_asym_risk_seed_std_pct": 0.0,
+          "fw_asym_risk_p95_mean_pct": 0.0,
+          "per_head_cov_mean_pct": 0.0,
+          "per_head_cov_seed_std_pct": 0.0,
+          "selective_acc_mean_pct": 100.0,
+          "doc_crit_leak_mean_pct": 0.0
+        },
+        "bonferroni_asym_crc": {
+          "fw_asym_risk_mean_pct": 0.0,
+          "fw_asym_risk_seed_std_pct": 0.0,
+          "fw_asym_risk_p95_mean_pct": 0.0,
+          "per_head_cov_mean_pct": 0.0,
+          "per_head_cov_seed_std_pct": 0.0,
+          "selective_acc_mean_pct": 100.0,
+          "doc_crit_leak_mean_pct": 0.0
         },
         "joint_max_score_sym": {
-          "fw_asym_risk": 0.008455284552845528,
-          "avg_asym_risk": 0.0004973696795791487,
-          "doc_crit_leak_rate": 0.008130081300813009,
-          "per_head_coverage": 0.04973696795791487,
-          "selective_acc": 0.9711538461538461,
-          "crit_leaks": 1.0
+          "fw_asym_risk_mean_pct": 1.21,
+          "fw_asym_risk_seed_std_pct": 0.94,
+          "fw_asym_risk_p95_mean_pct": 3.38,
+          "per_head_cov_mean_pct": 3.56,
+          "per_head_cov_seed_std_pct": 1.17,
+          "selective_acc_mean_pct": 95.78,
+          "doc_crit_leak_mean_pct": 1.17
         },
-        "elkan_uncontrolled_R50": {
-          "fw_asym_risk": 0.11382113821138211,
-          "avg_asym_risk": 0.008359636537541846,
-          "doc_crit_leak_rate": 0.0975609756097561,
-          "per_head_coverage": 0.6394069823051172,
-          "selective_acc": 0.7860882572924458,
-          "crit_leaks": 12.0
+        "symmetric_fw_crc": {
+          "fw_asym_risk_mean_pct": 4.56,
+          "fw_asym_risk_seed_std_pct": 1.22,
+          "fw_asym_risk_p95_mean_pct": 6.86,
+          "per_head_cov_mean_pct": 13.78,
+          "per_head_cov_seed_std_pct": 1.76,
+          "selective_acc_mean_pct": 93.51,
+          "doc_crit_leak_mean_pct": 4.36
         },
         "amh_crc_uniform": {
-          "fw_asym_risk": 0.17804878048780487,
-          "avg_asym_risk": 0.013065518890483024,
-          "doc_crit_leak_rate": 0.16260162601626016,
-          "per_head_coverage": 0.729794356767097,
-          "selective_acc": 0.7791612057667103,
-          "crit_leaks": 21.0,
-          "lambda_hat": 0.095832
+          "fw_asym_risk_mean_pct": 14.62,
+          "fw_asym_risk_seed_std_pct": 0.23,
+          "fw_asym_risk_p95_mean_pct": 23.7,
+          "per_head_cov_mean_pct": 68.5,
+          "per_head_cov_seed_std_pct": 1.42,
+          "selective_acc_mean_pct": 77.68,
+          "doc_crit_leak_mean_pct": 13.01
         },
         "amh_crc_miscal_weighted": {
-          "fw_asym_risk": 0.18601626016260164,
-          "avg_asym_risk": 0.013534194165471067,
-          "doc_crit_leak_rate": 0.17073170731707318,
-          "per_head_coverage": 0.7288378766140603,
-          "selective_acc": 0.7788713910761155,
-          "crit_leaks": 22.0,
-          "lambda_hat": 0.125652
+          "fw_asym_risk_mean_pct": 14.64,
+          "fw_asym_risk_seed_std_pct": 0.12,
+          "fw_asym_risk_p95_mean_pct": 23.71,
+          "per_head_cov_mean_pct": 67.57,
+          "per_head_cov_seed_std_pct": 0.27,
+          "selective_acc_mean_pct": 77.59,
+          "doc_crit_leak_mean_pct": 13.02
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk_mean_pct": 6.5,
+          "fw_asym_risk_seed_std_pct": 0.13,
+          "fw_asym_risk_p95_mean_pct": 13.25,
+          "per_head_cov_mean_pct": 48.85,
+          "per_head_cov_seed_std_pct": 5.61,
+          "selective_acc_mean_pct": 78.16,
+          "doc_crit_leak_mean_pct": 4.87
+        }
+      }
+    },
+    "per_seed": {
+      "seed_42": {
+        "official_split": {
+          "alpha_0.05": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.04617886178861789,
+              "avg_asym_risk": 0.0028120516499282634,
+              "doc_crit_leak_rate": 0.04065040650406504,
+              "per_head_coverage": 0.24725011956001913,
+              "selective_acc": 0.9052224371373307,
+              "crit_leaks": 5.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.00016260162601626016,
+              "avg_asym_risk": 9.564801530368246e-06,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0196078431372549,
+              "selective_acc": 0.975609756097561,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.030029
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.12178861788617884,
+              "avg_asym_risk": 0.008770923003347683,
+              "doc_crit_leak_rate": 0.10569105691056911,
+              "per_head_coverage": 0.6255380200860832,
+              "selective_acc": 0.7859327217125383,
+              "crit_leaks": 13.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.02065040650406504,
+              "avg_asym_risk": 0.0014442850310856052,
+              "doc_crit_leak_rate": 0.008130081300813009,
+              "per_head_coverage": 0.31563845050215206,
+              "selective_acc": 0.8454545454545455,
+              "crit_leaks": 1.0,
+              "lambda_hat": 0.010095
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.02048780487804878,
+              "avg_asym_risk": 0.0014347202295552368,
+              "doc_crit_leak_rate": 0.008130081300813009,
+              "per_head_coverage": 0.2965088474414156,
+              "selective_acc": 0.8370967741935483,
+              "crit_leaks": 1.0,
+              "lambda_hat": 0.002839
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.015934959349593495,
+              "avg_asym_risk": 0.001606886657101865,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.40937350549976087,
+              "selective_acc": 0.8037383177570093,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.009909
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.0003252032520325203,
+              "avg_asym_risk": 1.9129603060736493e-05,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.032520325203252036,
+              "selective_acc": 0.9705882352941176,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.000671
+            }
+          },
+          "alpha_0.10": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.14113821138211383,
+              "avg_asym_risk": 0.008866571018651364,
+              "doc_crit_leak_rate": 0.13008130081300814,
+              "per_head_coverage": 0.43232902917264465,
+              "selective_acc": 0.8418141592920354,
+              "crit_leaks": 16.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.006695361071257772,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.03300813008130082,
+              "avg_asym_risk": 0.001951219512195122,
+              "doc_crit_leak_rate": 0.032520325203252036,
+              "per_head_coverage": 0.08512673362027738,
+              "selective_acc": 0.9550561797752809,
+              "crit_leaks": 4.0,
+              "lambda_hat": 0.063006
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.12178861788617884,
+              "avg_asym_risk": 0.008770923003347683,
+              "doc_crit_leak_rate": 0.10569105691056911,
+              "per_head_coverage": 0.6255380200860832,
+              "selective_acc": 0.7859327217125383,
+              "crit_leaks": 13.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.08130081300813008,
+              "avg_asym_risk": 0.005949306551889048,
+              "doc_crit_leak_rate": 0.06504065040650407,
+              "per_head_coverage": 0.5365853658536586,
+              "selective_acc": 0.7950089126559715,
+              "crit_leaks": 8.0,
+              "lambda_hat": 0.015834
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.08097560975609755,
+              "avg_asym_risk": 0.00594930655188905,
+              "doc_crit_leak_rate": 0.06504065040650407,
+              "per_head_coverage": 0.5021520803443329,
+              "selective_acc": 0.780952380952381,
+              "crit_leaks": 8.0,
+              "lambda_hat": 0.014535
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.08113821138211383,
+              "avg_asym_risk": 0.005958871353419416,
+              "doc_crit_leak_rate": 0.06504065040650407,
+              "per_head_coverage": 0.5279770444763271,
+              "selective_acc": 0.7907608695652174,
+              "crit_leaks": 8.0,
+              "lambda_hat": 0.020447
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.01105691056910569,
+              "avg_asym_risk": 0.0007651841224294597,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.25251076040172166,
+              "selective_acc": 0.8484848484848485,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.00261
+            }
+          },
+          "alpha_0.15": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.18406504065040655,
+              "avg_asym_risk": 0.011898613103778098,
+              "doc_crit_leak_rate": 0.17073170731707318,
+              "per_head_coverage": 0.5714968914395027,
+              "selective_acc": 0.8200836820083682,
+              "crit_leaks": 21.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.016422764227642276,
+              "avg_asym_risk": 0.0009660449545671928,
+              "doc_crit_leak_rate": 0.016260162601626018,
+              "per_head_coverage": 0.029172644667623145,
+              "selective_acc": 0.9508196721311475,
+              "crit_leaks": 2.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.06764227642276423,
+              "avg_asym_risk": 0.003998087039693926,
+              "doc_crit_leak_rate": 0.06504065040650407,
+              "per_head_coverage": 0.1841224294595887,
+              "selective_acc": 0.9324675324675324,
+              "crit_leaks": 8.0,
+              "lambda_hat": 0.105519
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.12178861788617884,
+              "avg_asym_risk": 0.008770923003347683,
+              "doc_crit_leak_rate": 0.10569105691056911,
+              "per_head_coverage": 0.6255380200860832,
+              "selective_acc": 0.7859327217125383,
+              "crit_leaks": 13.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.1865040650406504,
+              "avg_asym_risk": 0.014041128646580586,
+              "doc_crit_leak_rate": 0.17073170731707318,
+              "per_head_coverage": 0.7321855571496891,
+              "selective_acc": 0.7772697583278902,
+              "crit_leaks": 23.0,
+              "lambda_hat": 0.090448
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.1865040650406504,
+              "avg_asym_risk": 0.014050693448110952,
+              "doc_crit_leak_rate": 0.17073170731707318,
+              "per_head_coverage": 0.729794356767097,
+              "selective_acc": 0.7758846657929227,
+              "crit_leaks": 23.0,
+              "lambda_hat": 0.113311
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.1865040650406504,
+              "avg_asym_risk": 0.014031563845050214,
+              "doc_crit_leak_rate": 0.17073170731707318,
+              "per_head_coverage": 0.7336202773792444,
+              "selective_acc": 0.7783572359843546,
+              "crit_leaks": 23.0,
+              "lambda_hat": 0.122334
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.056910569105691054,
+              "avg_asym_risk": 0.00447632711621234,
+              "doc_crit_leak_rate": 0.04065040650406504,
+              "per_head_coverage": 0.47393591582974653,
+              "selective_acc": 0.7749747729566094,
+              "crit_leaks": 5.0,
+              "lambda_hat": 0.007983
+            }
+          }
+        },
+        "resplits_500": {
+          "alpha_0.05": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 2.93,
+              "fw_asym_risk_std_pct": 2.16,
+              "fw_asym_risk_p95_pct": 8.4,
+              "frac_splits_le_alpha_pct": 86.8,
+              "per_head_cov_mean_pct": 22.97,
+              "per_head_cov_std_pct": 2.65,
+              "selective_acc_mean_pct": 91.94,
+              "doc_crit_leak_mean_pct": 2.44
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 0.01,
+              "fw_asym_risk_std_pct": 0.17,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.14,
+              "per_head_cov_std_pct": 0.28,
+              "selective_acc_mean_pct": 99.95,
+              "doc_crit_leak_mean_pct": 0.01
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 2.61,
+              "fw_asym_risk_std_pct": 1.97,
+              "fw_asym_risk_p95_pct": 6.63,
+              "frac_splits_le_alpha_pct": 92.4,
+              "per_head_cov_mean_pct": 5.32,
+              "per_head_cov_std_pct": 3.26,
+              "selective_acc_mean_pct": 94.45,
+              "doc_crit_leak_mean_pct": 2.56
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 4.93,
+              "fw_asym_risk_std_pct": 2.96,
+              "fw_asym_risk_p95_pct": 10.5,
+              "frac_splits_le_alpha_pct": 58.2,
+              "per_head_cov_mean_pct": 37.92,
+              "per_head_cov_std_pct": 8.16,
+              "selective_acc_mean_pct": 82.71,
+              "doc_crit_leak_mean_pct": 3.59
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 4.72,
+              "fw_asym_risk_std_pct": 2.92,
+              "fw_asym_risk_p95_pct": 10.54,
+              "frac_splits_le_alpha_pct": 66.4,
+              "per_head_cov_mean_pct": 39.96,
+              "per_head_cov_std_pct": 8.25,
+              "selective_acc_mean_pct": 80.3,
+              "doc_crit_leak_mean_pct": 3.27
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 0.06,
+              "fw_asym_risk_std_pct": 0.05,
+              "fw_asym_risk_p95_pct": 0.16,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 4.87,
+              "per_head_cov_std_pct": 2.15,
+              "selective_acc_mean_pct": 96.9,
+              "doc_crit_leak_mean_pct": 0.0
+            }
+          },
+          "alpha_0.10": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 10.9,
+              "fw_asym_risk_std_pct": 3.03,
+              "fw_asym_risk_p95_pct": 15.69,
+              "frac_splits_le_alpha_pct": 36.2,
+              "per_head_cov_mean_pct": 41.86,
+              "per_head_cov_std_pct": 2.8,
+              "selective_acc_mean_pct": 86.32,
+              "doc_crit_leak_mean_pct": 9.8
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 0.3,
+              "fw_asym_risk_std_pct": 0.83,
+              "fw_asym_risk_p95_pct": 2.47,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.87,
+              "per_head_cov_std_pct": 1.09,
+              "selective_acc_mean_pct": 98.67,
+              "doc_crit_leak_mean_pct": 0.29
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 4.5,
+              "fw_asym_risk_std_pct": 1.96,
+              "fw_asym_risk_p95_pct": 7.48,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 10.96,
+              "per_head_cov_std_pct": 3.44,
+              "selective_acc_mean_pct": 94.48,
+              "doc_crit_leak_mean_pct": 4.4
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 9.62,
+              "fw_asym_risk_std_pct": 4.18,
+              "fw_asym_risk_p95_pct": 17.03,
+              "frac_splits_le_alpha_pct": 57.4,
+              "per_head_cov_mean_pct": 55.64,
+              "per_head_cov_std_pct": 9.02,
+              "selective_acc_mean_pct": 79.07,
+              "doc_crit_leak_mean_pct": 8.03
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 9.62,
+              "fw_asym_risk_std_pct": 4.12,
+              "fw_asym_risk_p95_pct": 17.03,
+              "frac_splits_le_alpha_pct": 59.0,
+              "per_head_cov_mean_pct": 55.34,
+              "per_head_cov_std_pct": 8.02,
+              "selective_acc_mean_pct": 77.99,
+              "doc_crit_leak_mean_pct": 8.01
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 2.83,
+              "fw_asym_risk_std_pct": 2.04,
+              "fw_asym_risk_p95_pct": 7.29,
+              "frac_splits_le_alpha_pct": 99.4,
+              "per_head_cov_mean_pct": 31.25,
+              "per_head_cov_std_pct": 7.21,
+              "selective_acc_mean_pct": 83.02,
+              "doc_crit_leak_mean_pct": 1.6
+            }
+          },
+          "alpha_0.15": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 17.52,
+              "fw_asym_risk_std_pct": 3.01,
+              "fw_asym_risk_p95_pct": 22.42,
+              "frac_splits_le_alpha_pct": 17.8,
+              "per_head_cov_mean_pct": 55.57,
+              "per_head_cov_std_pct": 2.57,
+              "selective_acc_mean_pct": 82.95,
+              "doc_crit_leak_mean_pct": 16.2
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 2.15,
+              "fw_asym_risk_std_pct": 2.1,
+              "fw_asym_risk_p95_pct": 5.79,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 3.66,
+              "per_head_cov_std_pct": 3.06,
+              "selective_acc_mean_pct": 94.93,
+              "doc_crit_leak_mean_pct": 2.11
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 5.81,
+              "fw_asym_risk_std_pct": 1.58,
+              "fw_asym_risk_p95_pct": 8.33,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 15.82,
+              "per_head_cov_std_pct": 3.23,
+              "selective_acc_mean_pct": 94.02,
+              "doc_crit_leak_mean_pct": 5.63
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 14.79,
+              "fw_asym_risk_std_pct": 5.15,
+              "fw_asym_risk_p95_pct": 23.43,
+              "frac_splits_le_alpha_pct": 53.4,
+              "per_head_cov_mean_pct": 68.42,
+              "per_head_cov_std_pct": 6.68,
+              "selective_acc_mean_pct": 77.96,
+              "doc_crit_leak_mean_pct": 13.19
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 14.68,
+              "fw_asym_risk_std_pct": 5.21,
+              "fw_asym_risk_p95_pct": 23.41,
+              "frac_splits_le_alpha_pct": 55.2,
+              "per_head_cov_mean_pct": 67.48,
+              "per_head_cov_std_pct": 6.87,
+              "selective_acc_mean_pct": 78.09,
+              "doc_crit_leak_mean_pct": 13.09
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 6.65,
+              "fw_asym_risk_std_pct": 3.53,
+              "fw_asym_risk_p95_pct": 13.76,
+              "frac_splits_le_alpha_pct": 97.4,
+              "per_head_cov_mean_pct": 46.73,
+              "per_head_cov_std_pct": 7.2,
+              "selective_acc_mean_pct": 78.38,
+              "doc_crit_leak_mean_pct": 5.08
+            }
+          }
+        },
+        "ablation_R_alpha05": {
+          "R_5": {
+            "R": 5,
+            "w_benign": 0.2,
+            "benign_constrained": true,
+            "fw_asym_risk_mean_pct": 3.67,
+            "fw_asym_risk_std_pct": 1.2,
+            "doc_crit_leak_mean_pct": 0.0,
+            "per_head_cov_mean_pct": 14.93,
+            "selective_acc_mean_pct": 92.36
+          },
+          "R_10": {
+            "R": 10,
+            "w_benign": 0.1,
+            "benign_constrained": true,
+            "fw_asym_risk_mean_pct": 3.5,
+            "fw_asym_risk_std_pct": 0.95,
+            "doc_crit_leak_mean_pct": 0.07,
+            "per_head_cov_mean_pct": 21.07,
+            "selective_acc_mean_pct": 88.99
+          },
+          "R_20": {
+            "R": 20,
+            "w_benign": 0.05,
+            "benign_constrained": false,
+            "fw_asym_risk_mean_pct": 4.2,
+            "fw_asym_risk_std_pct": 1.62,
+            "doc_crit_leak_mean_pct": 1.39,
+            "per_head_cov_mean_pct": 29.58,
+            "selective_acc_mean_pct": 84.74
+          },
+          "R_50": {
+            "R": 50,
+            "w_benign": 0.02,
+            "benign_constrained": false,
+            "fw_asym_risk_mean_pct": 4.58,
+            "fw_asym_risk_std_pct": 2.72,
+            "doc_crit_leak_mean_pct": 3.13,
+            "per_head_cov_mean_pct": 39.59,
+            "selective_acc_mean_pct": 80.27
+          }
+        }
+      },
+      "seed_1337": {
+        "official_split": {
+          "alpha_0.05": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.04585365853658537,
+              "avg_asym_risk": 0.002783357245337159,
+              "doc_crit_leak_rate": 0.04065040650406504,
+              "per_head_coverage": 0.24294595887135342,
+              "selective_acc": 0.9094488188976378,
+              "crit_leaks": 5.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.000975609756097561,
+              "avg_asym_risk": 5.738880918220947e-05,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.053562888570062174,
+              "selective_acc": 0.9464285714285714,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.046824
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.08991869918699186,
+              "avg_asym_risk": 0.006915351506456239,
+              "doc_crit_leak_rate": 0.07317073170731707,
+              "per_head_coverage": 0.6202773792443806,
+              "selective_acc": 0.7825751734772552,
+              "crit_leaks": 9.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.023577235772357725,
+              "avg_asym_risk": 0.0020373027259684364,
+              "doc_crit_leak_rate": 0.008130081300813009,
+              "per_head_coverage": 0.430416068866571,
+              "selective_acc": 0.8177777777777778,
+              "crit_leaks": 1.0,
+              "lambda_hat": 0.011635
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.012032520325203251,
+              "avg_asym_risk": 0.0009182209469153516,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.29937828790052606,
+              "selective_acc": 0.8466453674121406,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.003316
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.024715447154471545,
+              "avg_asym_risk": 0.0023433763749402202,
+              "doc_crit_leak_rate": 0.008130081300813009,
+              "per_head_coverage": 0.44763271162123386,
+              "selective_acc": 0.7905982905982906,
+              "crit_leaks": 1.0,
+              "lambda_hat": 0.012956
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.0008130081300813008,
+              "avg_asym_risk": 4.7824007651841225e-05,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.05308464849354376,
+              "selective_acc": 0.954954954954955,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.001095
+            }
+          },
+          "alpha_0.10": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.171869918699187,
+              "avg_asym_risk": 0.01068388330942133,
+              "doc_crit_leak_rate": 0.16260162601626016,
+              "per_head_coverage": 0.4098517455762793,
+              "selective_acc": 0.8401400233372228,
+              "crit_leaks": 20.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.006695361071257772,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.026504065040650407,
+              "avg_asym_risk": 0.0015590626494500239,
+              "doc_crit_leak_rate": 0.024390243902439025,
+              "per_head_coverage": 0.11525585844093734,
+              "selective_acc": 0.9336099585062241,
+              "crit_leaks": 3.0,
+              "lambda_hat": 0.073087
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.08991869918699186,
+              "avg_asym_risk": 0.006915351506456239,
+              "doc_crit_leak_rate": 0.07317073170731707,
+              "per_head_coverage": 0.6202773792443806,
+              "selective_acc": 0.7825751734772552,
+              "crit_leaks": 9.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.0897560975609756,
+              "avg_asym_risk": 0.006791009086561452,
+              "doc_crit_leak_rate": 0.07317073170731707,
+              "per_head_coverage": 0.6049736967957915,
+              "selective_acc": 0.7873517786561265,
+              "crit_leaks": 9.0,
+              "lambda_hat": 0.021773
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.057073170731707305,
+              "avg_asym_risk": 0.004265901482544237,
+              "doc_crit_leak_rate": 0.04065040650406504,
+              "per_head_coverage": 0.460545193687231,
+              "selective_acc": 0.7912772585669782,
+              "crit_leaks": 5.0,
+              "lambda_hat": 0.006205
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.08146341463414634,
+              "avg_asym_risk": 0.006293639406982304,
+              "doc_crit_leak_rate": 0.06504065040650407,
+              "per_head_coverage": 0.5978000956480153,
+              "selective_acc": 0.7872,
+              "crit_leaks": 8.0,
+              "lambda_hat": 0.031512
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.007317073170731708,
+              "avg_asym_risk": 0.00047824007651841227,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.2266857962697274,
+              "selective_acc": 0.8945147679324894,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.002699
+            }
+          },
+          "alpha_0.15": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.2650406504065041,
+              "avg_asym_risk": 0.01824007651841224,
+              "doc_crit_leak_rate": 0.25203252032520324,
+              "per_head_coverage": 0.5915829746532759,
+              "selective_acc": 0.8051738075990299,
+              "crit_leaks": 34.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.00861788617886179,
+              "avg_asym_risk": 0.000506934481109517,
+              "doc_crit_leak_rate": 0.008130081300813009,
+              "per_head_coverage": 0.05547584887613582,
+              "selective_acc": 0.9655172413793104,
+              "crit_leaks": 1.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.04260162601626016,
+              "avg_asym_risk": 0.0025155428024868486,
+              "doc_crit_leak_rate": 0.04065040650406504,
+              "per_head_coverage": 0.12482065997130559,
+              "selective_acc": 0.9310344827586207,
+              "crit_leaks": 5.0,
+              "lambda_hat": 0.077001
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.08991869918699186,
+              "avg_asym_risk": 0.006915351506456239,
+              "doc_crit_leak_rate": 0.07317073170731707,
+              "per_head_coverage": 0.6202773792443806,
+              "selective_acc": 0.7825751734772552,
+              "crit_leaks": 9.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.21024390243902438,
+              "avg_asym_risk": 0.015160210425633668,
+              "doc_crit_leak_rate": 0.1951219512195122,
+              "per_head_coverage": 0.735533237685318,
+              "selective_acc": 0.7659297789336801,
+              "crit_leaks": 25.0,
+              "lambda_hat": 0.119216
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.1943089430894309,
+              "avg_asym_risk": 0.01418460066953611,
+              "doc_crit_leak_rate": 0.17886178861788618,
+              "per_head_coverage": 0.7293161166905787,
+              "selective_acc": 0.7665573770491804,
+              "crit_leaks": 23.0,
+              "lambda_hat": 0.106596
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.21024390243902438,
+              "avg_asym_risk": 0.0151506456241033,
+              "doc_crit_leak_rate": 0.1951219512195122,
+              "per_head_coverage": 0.7345767575322812,
+              "selective_acc": 0.7662760416666666,
+              "crit_leaks": 25.0,
+              "lambda_hat": 0.149513
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.02178861788617886,
+              "avg_asym_risk": 0.0015686274509803925,
+              "doc_crit_leak_rate": 0.008130081300813009,
+              "per_head_coverage": 0.3199426111908178,
+              "selective_acc": 0.828101644245142,
+              "crit_leaks": 1.0,
+              "lambda_hat": 0.003491
+            }
+          }
+        },
+        "resplits_500": {
+          "alpha_0.05": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 3.07,
+              "fw_asym_risk_std_pct": 2.14,
+              "fw_asym_risk_p95_pct": 7.69,
+              "frac_splits_le_alpha_pct": 85.2,
+              "per_head_cov_mean_pct": 22.28,
+              "per_head_cov_std_pct": 2.53,
+              "selective_acc_mean_pct": 91.5,
+              "doc_crit_leak_mean_pct": 2.56
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.01,
+              "fw_asym_risk_p95_pct": 0.02,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.16,
+              "per_head_cov_std_pct": 0.24,
+              "selective_acc_mean_pct": 97.23,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 0.54,
+              "fw_asym_risk_std_pct": 0.74,
+              "fw_asym_risk_p95_pct": 1.8,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 5.71,
+              "per_head_cov_std_pct": 1.77,
+              "selective_acc_mean_pct": 95.57,
+              "doc_crit_leak_mean_pct": 0.45
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 4.74,
+              "fw_asym_risk_std_pct": 2.52,
+              "fw_asym_risk_p95_pct": 8.99,
+              "frac_splits_le_alpha_pct": 62.2,
+              "per_head_cov_mean_pct": 47.28,
+              "per_head_cov_std_pct": 7.1,
+              "selective_acc_mean_pct": 80.43,
+              "doc_crit_leak_mean_pct": 3.2
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 4.86,
+              "fw_asym_risk_std_pct": 2.83,
+              "fw_asym_risk_p95_pct": 10.54,
+              "frac_splits_le_alpha_pct": 62.0,
+              "per_head_cov_mean_pct": 39.15,
+              "per_head_cov_std_pct": 6.97,
+              "selective_acc_mean_pct": 80.54,
+              "doc_crit_leak_mean_pct": 3.39
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 0.06,
+              "fw_asym_risk_std_pct": 0.05,
+              "fw_asym_risk_p95_pct": 0.15,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 5.06,
+              "per_head_cov_std_pct": 1.48,
+              "selective_acc_mean_pct": 96.74,
+              "doc_crit_leak_mean_pct": 0.0
+            }
+          },
+          "alpha_0.10": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 13.0,
+              "fw_asym_risk_std_pct": 3.31,
+              "fw_asym_risk_p95_pct": 18.72,
+              "frac_splits_le_alpha_pct": 17.0,
+              "per_head_cov_mean_pct": 41.94,
+              "per_head_cov_std_pct": 2.97,
+              "selective_acc_mean_pct": 86.15,
+              "doc_crit_leak_mean_pct": 11.96
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 0.22,
+              "fw_asym_risk_std_pct": 0.69,
+              "fw_asym_risk_p95_pct": 1.76,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 1.6,
+              "per_head_cov_std_pct": 1.74,
+              "selective_acc_mean_pct": 95.89,
+              "doc_crit_leak_mean_pct": 0.2
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 1.98,
+              "fw_asym_risk_std_pct": 1.5,
+              "fw_asym_risk_p95_pct": 5.14,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 9.66,
+              "per_head_cov_std_pct": 2.55,
+              "selective_acc_mean_pct": 94.42,
+              "doc_crit_leak_mean_pct": 1.83
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 9.83,
+              "fw_asym_risk_std_pct": 4.28,
+              "fw_asym_risk_p95_pct": 17.84,
+              "frac_splits_le_alpha_pct": 59.4,
+              "per_head_cov_mean_pct": 62.03,
+              "per_head_cov_std_pct": 5.77,
+              "selective_acc_mean_pct": 78.26,
+              "doc_crit_leak_mean_pct": 8.16
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 9.94,
+              "fw_asym_risk_std_pct": 4.29,
+              "fw_asym_risk_p95_pct": 18.62,
+              "frac_splits_le_alpha_pct": 55.0,
+              "per_head_cov_mean_pct": 55.08,
+              "per_head_cov_std_pct": 8.49,
+              "selective_acc_mean_pct": 78.67,
+              "doc_crit_leak_mean_pct": 8.31
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 2.76,
+              "fw_asym_risk_std_pct": 2.4,
+              "fw_asym_risk_p95_pct": 7.35,
+              "frac_splits_le_alpha_pct": 98.0,
+              "per_head_cov_mean_pct": 30.37,
+              "per_head_cov_std_pct": 7.33,
+              "selective_acc_mean_pct": 84.35,
+              "doc_crit_leak_mean_pct": 1.63
+            }
+          },
+          "alpha_0.15": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 19.51,
+              "fw_asym_risk_std_pct": 3.28,
+              "fw_asym_risk_p95_pct": 24.94,
+              "frac_splits_le_alpha_pct": 7.2,
+              "per_head_cov_mean_pct": 55.82,
+              "per_head_cov_std_pct": 2.42,
+              "selective_acc_mean_pct": 82.85,
+              "doc_crit_leak_mean_pct": 18.22
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 1.21,
+              "fw_asym_risk_std_pct": 1.31,
+              "fw_asym_risk_p95_pct": 3.45,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 4.67,
+              "per_head_cov_std_pct": 2.64,
+              "selective_acc_mean_pct": 95.69,
+              "doc_crit_leak_mean_pct": 1.15
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 3.38,
+              "fw_asym_risk_std_pct": 1.52,
+              "fw_asym_risk_p95_pct": 5.24,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 12.75,
+              "per_head_cov_std_pct": 2.23,
+              "selective_acc_mean_pct": 93.37,
+              "doc_crit_leak_mean_pct": 3.16
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 14.72,
+              "fw_asym_risk_std_pct": 5.3,
+              "fw_asym_risk_p95_pct": 24.21,
+              "frac_splits_le_alpha_pct": 56.2,
+              "per_head_cov_mean_pct": 69.95,
+              "per_head_cov_std_pct": 4.14,
+              "selective_acc_mean_pct": 77.48,
+              "doc_crit_leak_mean_pct": 13.1
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 14.74,
+              "fw_asym_risk_std_pct": 5.44,
+              "fw_asym_risk_p95_pct": 24.21,
+              "frac_splits_le_alpha_pct": 56.2,
+              "per_head_cov_mean_pct": 67.36,
+              "per_head_cov_std_pct": 6.94,
+              "selective_acc_mean_pct": 77.77,
+              "doc_crit_leak_mean_pct": 13.13
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 6.39,
+              "fw_asym_risk_std_pct": 3.36,
+              "fw_asym_risk_p95_pct": 12.96,
+              "frac_splits_le_alpha_pct": 98.0,
+              "per_head_cov_mean_pct": 44.61,
+              "per_head_cov_std_pct": 7.03,
+              "selective_acc_mean_pct": 79.32,
+              "doc_crit_leak_mean_pct": 4.81
+            }
+          }
+        },
+        "ablation_R_alpha05": {
+          "R_5": {
+            "R": 5,
+            "w_benign": 0.2,
+            "benign_constrained": true,
+            "fw_asym_risk_mean_pct": 3.81,
+            "fw_asym_risk_std_pct": 2.17,
+            "doc_crit_leak_mean_pct": 1.78,
+            "per_head_cov_mean_pct": 11.09,
+            "selective_acc_mean_pct": 93.59
+          },
+          "R_10": {
+            "R": 10,
+            "w_benign": 0.1,
+            "benign_constrained": true,
+            "fw_asym_risk_mean_pct": 3.95,
+            "fw_asym_risk_std_pct": 2.16,
+            "doc_crit_leak_mean_pct": 1.96,
+            "per_head_cov_mean_pct": 17.52,
+            "selective_acc_mean_pct": 91.98
+          },
+          "R_20": {
+            "R": 20,
+            "w_benign": 0.05,
+            "benign_constrained": false,
+            "fw_asym_risk_mean_pct": 3.91,
+            "fw_asym_risk_std_pct": 2.15,
+            "doc_crit_leak_mean_pct": 1.96,
+            "per_head_cov_mean_pct": 25.96,
+            "selective_acc_mean_pct": 88.79
+          },
+          "R_50": {
+            "R": 50,
+            "w_benign": 0.02,
+            "benign_constrained": false,
+            "fw_asym_risk_mean_pct": 4.26,
+            "fw_asym_risk_std_pct": 2.59,
+            "doc_crit_leak_mean_pct": 2.83,
+            "per_head_cov_mean_pct": 37.6,
+            "selective_acc_mean_pct": 80.96
+          }
+        }
+      },
+      "seed_2026": {
+        "official_split": {
+          "alpha_0.05": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.0469918699186992,
+              "avg_asym_risk": 0.0029555236728837876,
+              "doc_crit_leak_rate": 0.04065040650406504,
+              "per_head_coverage": 0.25107604017216645,
+              "selective_acc": 0.878095238095238,
+              "crit_leaks": 5.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.0006504065040650406,
+              "avg_asym_risk": 3.8259206121472986e-05,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.054519368723098996,
+              "selective_acc": 0.9649122807017544,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.055272
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.11463414634146339,
+              "avg_asym_risk": 0.008531802965088476,
+              "doc_crit_leak_rate": 0.0975609756097561,
+              "per_head_coverage": 0.6398852223816356,
+              "selective_acc": 0.772795216741405,
+              "crit_leaks": 12.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.03934959349593497,
+              "avg_asym_risk": 0.0024103299856527978,
+              "doc_crit_leak_rate": 0.032520325203252036,
+              "per_head_coverage": 0.22142515542802488,
+              "selective_acc": 0.8790496760259179,
+              "crit_leaks": 4.0,
+              "lambda_hat": 0.007045
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.02471544715447154,
+              "avg_asym_risk": 0.0022859875657580105,
+              "doc_crit_leak_rate": 0.008130081300813009,
+              "per_head_coverage": 0.42037302725968434,
+              "selective_acc": 0.7838452787258248,
+              "crit_leaks": 1.0,
+              "lambda_hat": 0.003042
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.046991869918699185,
+              "avg_asym_risk": 0.003328550932568149,
+              "doc_crit_leak_rate": 0.032520325203252036,
+              "per_head_coverage": 0.38593974175035867,
+              "selective_acc": 0.8116480793060719,
+              "crit_leaks": 4.0,
+              "lambda_hat": 0.010367
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.0004878048780487805,
+              "avg_asym_risk": 2.8694404591104736e-05,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.054519368723098996,
+              "selective_acc": 0.9736842105263158,
+              "crit_leaks": 0.0,
+              "lambda_hat": 0.000839
+            }
+          },
+          "alpha_0.10": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.10146341463414635,
+              "avg_asym_risk": 0.006580583452893353,
+              "doc_crit_leak_rate": 0.08943089430894309,
+              "per_head_coverage": 0.41559062649450024,
+              "selective_acc": 0.8285385500575374,
+              "crit_leaks": 11.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.042439024390243905,
+              "avg_asym_risk": 0.0024964131994261113,
+              "doc_crit_leak_rate": 0.04065040650406504,
+              "per_head_coverage": 0.09851745576279292,
+              "selective_acc": 0.9223300970873787,
+              "crit_leaks": 5.0,
+              "lambda_hat": 0.07383
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.11463414634146339,
+              "avg_asym_risk": 0.008531802965088476,
+              "doc_crit_leak_rate": 0.0975609756097561,
+              "per_head_coverage": 0.6398852223816356,
+              "selective_acc": 0.772795216741405,
+              "crit_leaks": 12.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.1048780487804878,
+              "avg_asym_risk": 0.007364897178383548,
+              "doc_crit_leak_rate": 0.08943089430894309,
+              "per_head_coverage": 0.5365853658536586,
+              "selective_acc": 0.7941176470588235,
+              "crit_leaks": 11.0,
+              "lambda_hat": 0.014278
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.1305691056910569,
+              "avg_asym_risk": 0.009516977522716406,
+              "doc_crit_leak_rate": 0.11382113821138211,
+              "per_head_coverage": 0.624103299856528,
+              "selective_acc": 0.7632183908045977,
+              "crit_leaks": 14.0,
+              "lambda_hat": 0.045762
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.07317073170731707,
+              "avg_asym_risk": 0.005298900047824008,
+              "doc_crit_leak_rate": 0.056910569105691054,
+              "per_head_coverage": 0.4830224772835964,
+              "selective_acc": 0.7910891089108911,
+              "crit_leaks": 7.0,
+              "lambda_hat": 0.014361
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.023252032520325202,
+              "avg_asym_risk": 0.0019416547106647537,
+              "doc_crit_leak_rate": 0.008130081300813009,
+              "per_head_coverage": 0.3701578192252511,
+              "selective_acc": 0.8010335917312662,
+              "crit_leaks": 1.0,
+              "lambda_hat": 0.002704
+            }
+          },
+          "alpha_0.15": {
+            "naive_per_head": {
+              "fw_asym_risk": 0.23918699186991868,
+              "avg_asym_risk": 0.015791487326637973,
+              "doc_crit_leak_rate": 0.22764227642276422,
+              "per_head_coverage": 0.5667144906743186,
+              "selective_acc": 0.8059071729957806,
+              "crit_leaks": 29.0
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0,
+              "vacuous": true
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.0,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk": 0.0,
+              "avg_asym_risk": 0.0,
+              "doc_crit_leak_rate": 0.0,
+              "per_head_coverage": 0.007651841224294596,
+              "selective_acc": 1.0,
+              "crit_leaks": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk": 0.05154471544715447,
+              "avg_asym_risk": 0.00305117168818747,
+              "doc_crit_leak_rate": 0.04878048780487805,
+              "per_head_coverage": 0.16116690578670492,
+              "selective_acc": 0.9258160237388724,
+              "crit_leaks": 6.0,
+              "lambda_hat": 0.098547
+            },
+            "elkan_uncontrolled": {
+              "fw_asym_risk": 0.11463414634146339,
+              "avg_asym_risk": 0.008531802965088476,
+              "doc_crit_leak_rate": 0.0975609756097561,
+              "per_head_coverage": 0.6398852223816356,
+              "selective_acc": 0.772795216741405,
+              "crit_leaks": 12.0
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk": 0.18666666666666668,
+              "avg_asym_risk": 0.013275944524151125,
+              "doc_crit_leak_rate": 0.17073170731707318,
+              "per_head_coverage": 0.7312290769966523,
+              "selective_acc": 0.7652060170045781,
+              "crit_leaks": 21.0,
+              "lambda_hat": 0.120231
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk": 0.17886178861788618,
+              "avg_asym_risk": 0.013161166905786708,
+              "doc_crit_leak_rate": 0.16260162601626016,
+              "per_head_coverage": 0.7058823529411765,
+              "selective_acc": 0.7649051490514905,
+              "crit_leaks": 21.0,
+              "lambda_hat": 0.087572
+            },
+            "amh_crc_miscal_insample": {
+              "fw_asym_risk": 0.1946341463414634,
+              "avg_asym_risk": 0.0137350549976088,
+              "doc_crit_leak_rate": 0.17886178861788618,
+              "per_head_coverage": 0.7302725968436155,
+              "selective_acc": 0.7655533726260642,
+              "crit_leaks": 22.0,
+              "lambda_hat": 0.164781
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk": 0.07414634146341463,
+              "avg_asym_risk": 0.00599713055954089,
+              "doc_crit_leak_rate": 0.056910569105691054,
+              "per_head_coverage": 0.5781922525107605,
+              "selective_acc": 0.7650951199338296,
+              "crit_leaks": 7.0,
+              "lambda_hat": 0.028319
+            }
+          }
+        },
+        "resplits_500": {
+          "alpha_0.05": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 2.54,
+              "fw_asym_risk_std_pct": 1.79,
+              "fw_asym_risk_p95_pct": 5.51,
+              "frac_splits_le_alpha_pct": 93.0,
+              "per_head_cov_mean_pct": 21.45,
+              "per_head_cov_std_pct": 2.63,
+              "selective_acc_mean_pct": 91.43,
+              "doc_crit_leak_mean_pct": 2.06
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.01,
+              "per_head_cov_std_pct": 0.14,
+              "selective_acc_mean_pct": 99.98,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 0.9,
+              "fw_asym_risk_std_pct": 1.03,
+              "fw_asym_risk_p95_pct": 2.62,
+              "frac_splits_le_alpha_pct": 99.0,
+              "per_head_cov_mean_pct": 5.76,
+              "per_head_cov_std_pct": 1.99,
+              "selective_acc_mean_pct": 95.73,
+              "doc_crit_leak_mean_pct": 0.82
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 4.02,
+              "fw_asym_risk_std_pct": 2.96,
+              "fw_asym_risk_p95_pct": 9.54,
+              "frac_splits_le_alpha_pct": 71.0,
+              "per_head_cov_mean_pct": 25.01,
+              "per_head_cov_std_pct": 7.97,
+              "selective_acc_mean_pct": 88.0,
+              "doc_crit_leak_mean_pct": 3.27
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 4.08,
+              "fw_asym_risk_std_pct": 2.27,
+              "fw_asym_risk_p95_pct": 8.26,
+              "frac_splits_le_alpha_pct": 72.4,
+              "per_head_cov_mean_pct": 46.97,
+              "per_head_cov_std_pct": 6.28,
+              "selective_acc_mean_pct": 77.55,
+              "doc_crit_leak_mean_pct": 2.37
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 0.06,
+              "fw_asym_risk_std_pct": 0.05,
+              "fw_asym_risk_p95_pct": 0.16,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 5.16,
+              "per_head_cov_std_pct": 1.9,
+              "selective_acc_mean_pct": 97.2,
+              "doc_crit_leak_mean_pct": 0.0
+            }
+          },
+          "alpha_0.10": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 10.78,
+              "fw_asym_risk_std_pct": 3.37,
+              "fw_asym_risk_p95_pct": 15.68,
+              "frac_splits_le_alpha_pct": 40.8,
+              "per_head_cov_mean_pct": 40.89,
+              "per_head_cov_std_pct": 3.1,
+              "selective_acc_mean_pct": 86.07,
+              "doc_crit_leak_mean_pct": 9.76
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 0.01,
+              "fw_asym_risk_std_pct": 0.08,
+              "fw_asym_risk_p95_pct": 0.03,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.36,
+              "per_head_cov_std_pct": 0.95,
+              "selective_acc_mean_pct": 99.16,
+              "doc_crit_leak_mean_pct": 0.01
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 2.84,
+              "fw_asym_risk_std_pct": 1.89,
+              "fw_asym_risk_p95_pct": 5.98,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 9.05,
+              "per_head_cov_std_pct": 2.27,
+              "selective_acc_mean_pct": 93.85,
+              "doc_crit_leak_mean_pct": 2.7
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 9.54,
+              "fw_asym_risk_std_pct": 4.54,
+              "fw_asym_risk_p95_pct": 17.87,
+              "frac_splits_le_alpha_pct": 58.6,
+              "per_head_cov_mean_pct": 49.05,
+              "per_head_cov_std_pct": 14.52,
+              "selective_acc_mean_pct": 81.33,
+              "doc_crit_leak_mean_pct": 8.14
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 10.03,
+              "fw_asym_risk_std_pct": 4.35,
+              "fw_asym_risk_p95_pct": 18.65,
+              "frac_splits_le_alpha_pct": 56.8,
+              "per_head_cov_mean_pct": 61.63,
+              "per_head_cov_std_pct": 4.35,
+              "selective_acc_mean_pct": 76.85,
+              "doc_crit_leak_mean_pct": 8.32
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 3.22,
+              "fw_asym_risk_std_pct": 2.0,
+              "fw_asym_risk_p95_pct": 7.42,
+              "frac_splits_le_alpha_pct": 99.4,
+              "per_head_cov_mean_pct": 41.82,
+              "per_head_cov_std_pct": 7.48,
+              "selective_acc_mean_pct": 79.31,
+              "doc_crit_leak_mean_pct": 1.65
+            }
+          },
+          "alpha_0.15": {
+            "naive_per_head": {
+              "fw_asym_risk_mean_pct": 17.72,
+              "fw_asym_risk_std_pct": 3.59,
+              "fw_asym_risk_p95_pct": 24.03,
+              "frac_splits_le_alpha_pct": 21.2,
+              "per_head_cov_mean_pct": 55.35,
+              "per_head_cov_std_pct": 2.6,
+              "selective_acc_mean_pct": 82.78,
+              "doc_crit_leak_mean_pct": 16.45
+            },
+            "bonferroni_exact": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "bonferroni_asym_crc": {
+              "fw_asym_risk_mean_pct": 0.0,
+              "fw_asym_risk_std_pct": 0.0,
+              "fw_asym_risk_p95_pct": 0.0,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 0.0,
+              "per_head_cov_std_pct": 0.0,
+              "selective_acc_mean_pct": 100.0,
+              "doc_crit_leak_mean_pct": 0.0
+            },
+            "joint_max_score_sym": {
+              "fw_asym_risk_mean_pct": 0.27,
+              "fw_asym_risk_std_pct": 0.76,
+              "fw_asym_risk_p95_pct": 0.91,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 2.34,
+              "per_head_cov_std_pct": 2.31,
+              "selective_acc_mean_pct": 96.72,
+              "doc_crit_leak_mean_pct": 0.24
+            },
+            "symmetric_fw_crc": {
+              "fw_asym_risk_mean_pct": 4.49,
+              "fw_asym_risk_std_pct": 1.76,
+              "fw_asym_risk_p95_pct": 7.02,
+              "frac_splits_le_alpha_pct": 100.0,
+              "per_head_cov_mean_pct": 12.78,
+              "per_head_cov_std_pct": 3.8,
+              "selective_acc_mean_pct": 93.14,
+              "doc_crit_leak_mean_pct": 4.29
+            },
+            "amh_crc_uniform": {
+              "fw_asym_risk_mean_pct": 14.36,
+              "fw_asym_risk_std_pct": 5.1,
+              "fw_asym_risk_p95_pct": 23.46,
+              "frac_splits_le_alpha_pct": 60.8,
+              "per_head_cov_mean_pct": 67.12,
+              "per_head_cov_std_pct": 8.32,
+              "selective_acc_mean_pct": 77.61,
+              "doc_crit_leak_mean_pct": 12.73
+            },
+            "amh_crc_miscal_weighted": {
+              "fw_asym_risk_mean_pct": 14.5,
+              "fw_asym_risk_std_pct": 5.16,
+              "fw_asym_risk_p95_pct": 23.52,
+              "frac_splits_le_alpha_pct": 58.4,
+              "per_head_cov_mean_pct": 67.88,
+              "per_head_cov_std_pct": 4.64,
+              "selective_acc_mean_pct": 76.92,
+              "doc_crit_leak_mean_pct": 12.83
+            },
+            "pac_amh_crc_delta05": {
+              "fw_asym_risk_mean_pct": 6.47,
+              "fw_asym_risk_std_pct": 3.12,
+              "fw_asym_risk_p95_pct": 13.04,
+              "frac_splits_le_alpha_pct": 99.2,
+              "per_head_cov_mean_pct": 55.22,
+              "per_head_cov_std_pct": 4.91,
+              "selective_acc_mean_pct": 76.79,
+              "doc_crit_leak_mean_pct": 4.72
+            }
+          }
+        },
+        "ablation_R_alpha05": {
+          "R_5": {
+            "R": 5,
+            "w_benign": 0.2,
+            "benign_constrained": true,
+            "fw_asym_risk_mean_pct": 3.46,
+            "fw_asym_risk_std_pct": 1.17,
+            "doc_crit_leak_mean_pct": 0.0,
+            "per_head_cov_mean_pct": 14.13,
+            "selective_acc_mean_pct": 92.82
+          },
+          "R_10": {
+            "R": 10,
+            "w_benign": 0.1,
+            "benign_constrained": true,
+            "fw_asym_risk_mean_pct": 3.46,
+            "fw_asym_risk_std_pct": 0.74,
+            "doc_crit_leak_mean_pct": 0.0,
+            "per_head_cov_mean_pct": 21.84,
+            "selective_acc_mean_pct": 89.32
+          },
+          "R_20": {
+            "R": 20,
+            "w_benign": 0.05,
+            "benign_constrained": false,
+            "fw_asym_risk_mean_pct": 3.46,
+            "fw_asym_risk_std_pct": 0.51,
+            "doc_crit_leak_mean_pct": 0.09,
+            "per_head_cov_mean_pct": 34.81,
+            "selective_acc_mean_pct": 83.04
+          },
+          "R_50": {
+            "R": 50,
+            "w_benign": 0.02,
+            "benign_constrained": false,
+            "fw_asym_risk_mean_pct": 3.95,
+            "fw_asym_risk_std_pct": 2.03,
+            "doc_crit_leak_mean_pct": 2.23,
+            "per_head_cov_mean_pct": 46.85,
+            "selective_acc_mean_pct": 77.5
+          }
         }
       }
     }
@@ -171,167 +1915,522 @@
   "goemotions_Q28": {
     "dataset": "GoEmotions (simplified)",
     "Q": 28,
+    "K": 2,
+    "n_train_fit": 6800,
+    "n_aux": 1200,
     "n_cal": 1000,
     "n_test": 5427,
-    "temperature_scaling": "none (strictly exchangeable raw softmax)",
-    "results": {
+    "official_split": {
       "alpha_0.05": {
         "naive_per_head": {
-          "fw_asym_risk": 0.3683434678459554,
-          "avg_asym_risk": 0.014800336939640422,
-          "doc_crit_leak_rate": 0.3683434678459554,
-          "per_head_coverage": 0.9336386848824659,
-          "selective_acc": 0.9841476824179543,
-          "crit_leaks": 2249.0
+          "fw_asym_risk": 0.3746084392850562,
+          "avg_asym_risk": 0.015096475295480269,
+          "doc_crit_leak_rate": 0.3746084392850562,
+          "per_head_coverage": 0.9352312511516492,
+          "selective_acc": 0.9838580294692993,
+          "crit_leaks": 2294.0
         },
         "bonferroni_exact": {
-          "fw_asym_risk": 0.020084761378293715,
-          "avg_asym_risk": 0.000730474611071626,
-          "doc_crit_leak_rate": 0.020084761378293715,
-          "per_head_coverage": 0.4058214219905762,
-          "selective_acc": 0.9982000097296772,
-          "crit_leaks": 111.0,
+          "fw_asym_risk": 0.029297954671088998,
+          "avg_asym_risk": 0.0010463555239674641,
+          "doc_crit_leak_rate": 0.029297954671088998,
+          "per_head_coverage": 0.35345099897338705,
+          "selective_acc": 0.9970396023012903,
+          "crit_leaks": 159.0,
           "vacuous": false
         },
-        "joint_max_score_sym": {
-          "fw_asym_risk": 0.0388796756955961,
-          "avg_asym_risk": 0.0014083024033272789,
-          "doc_crit_leak_rate": 0.0388796756955961,
-          "per_head_coverage": 0.6026678775434995,
-          "selective_acc": 0.9976632197337818,
-          "crit_leaks": 214.0
+        "bonferroni_asym_crc": {
+          "fw_asym_risk": 0.029297954671088998,
+          "avg_asym_risk": 0.0010463555239674641,
+          "doc_crit_leak_rate": 0.029297954671088998,
+          "per_head_coverage": 0.35345099897338705,
+          "selective_acc": 0.9970396023012903,
+          "crit_leaks": 159.0
         },
-        "elkan_uncontrolled_R50": {
-          "fw_asym_risk": 0.11037405564768749,
-          "avg_asym_risk": 0.004132775277053884,
-          "doc_crit_leak_rate": 0.11037405564768749,
-          "per_head_coverage": 0.8075298112611545,
-          "selective_acc": 0.9948822009795533,
-          "crit_leaks": 628.0
+        "joint_max_score_sym": {
+          "fw_asym_risk": 0.04625023032983232,
+          "avg_asym_risk": 0.0016781173497591405,
+          "doc_crit_leak_rate": 0.04625023032983232,
+          "per_head_coverage": 0.6111176919634631,
+          "selective_acc": 0.9972540193618556,
+          "crit_leaks": 255.0
+        },
+        "symmetric_fw_crc": {
+          "fw_asym_risk": 0.04680302192740004,
+          "avg_asym_risk": 0.0016978599068151305,
+          "doc_crit_leak_rate": 0.04680302192740004,
+          "per_head_coverage": 0.6157177077575088,
+          "selective_acc": 0.9972424702336419,
+          "crit_leaks": 258.0,
+          "lambda_hat": 0.006488
+        },
+        "elkan_uncontrolled": {
+          "fw_asym_risk": 0.11682329095264418,
+          "avg_asym_risk": 0.004396009371133749,
+          "doc_crit_leak_rate": 0.11682329095264418,
+          "per_head_coverage": 0.8018242122719734,
+          "selective_acc": 0.9945174898639221,
+          "crit_leaks": 668.0
         },
         "amh_crc_uniform": {
-          "fw_asym_risk": 0.0388796756955961,
-          "avg_asym_risk": 0.0014083024033272789,
-          "doc_crit_leak_rate": 0.0388796756955961,
-          "per_head_coverage": 0.6026678775434995,
-          "selective_acc": 0.9976632197337818,
-          "crit_leaks": 214.0,
-          "lambda_hat": 0.00573
+          "fw_asym_risk": 0.04680302192740004,
+          "avg_asym_risk": 0.0016978599068151305,
+          "doc_crit_leak_rate": 0.04680302192740004,
+          "per_head_coverage": 0.6157177077575088,
+          "selective_acc": 0.9972424702336419,
+          "crit_leaks": 258.0,
+          "lambda_hat": 0.006488
         },
         "amh_crc_miscal_weighted": {
-          "fw_asym_risk": 0.037589828634604756,
-          "avg_asym_risk": 0.0013753981415672958,
-          "doc_crit_leak_rate": 0.037589828634604756,
-          "per_head_coverage": 0.6090513043249361,
-          "selective_acc": 0.99774173680969,
-          "crit_leaks": 209.0,
-          "lambda_hat": 0.005915
+          "fw_asym_risk": 0.040353786622443336,
+          "avg_asym_risk": 0.001474110926847245,
+          "doc_crit_leak_rate": 0.040353786622443336,
+          "per_head_coverage": 0.5932111927136803,
+          "selective_acc": 0.9975150318386545,
+          "crit_leaks": 224.0,
+          "lambda_hat": 0.005817
+        },
+        "amh_crc_miscal_insample": {
+          "fw_asym_risk": 0.04459185553712917,
+          "avg_asym_risk": 0.0016254705309431676,
+          "doc_crit_leak_rate": 0.04459185553712917,
+          "per_head_coverage": 0.6097159704124878,
+          "selective_acc": 0.9973340528872099,
+          "crit_leaks": 247.0,
+          "lambda_hat": 0.006332
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk": 0.026902524414962225,
+          "avg_asym_risk": 0.0009608044433915081,
+          "doc_crit_leak_rate": 0.026902524414962225,
+          "per_head_coverage": 0.49251757087577985,
+          "selective_acc": 0.9980491976323138,
+          "crit_leaks": 146.0,
+          "lambda_hat": 0.003784
         }
       },
       "alpha_0.10": {
         "naive_per_head": {
-          "fw_asym_risk": 0.2902155887230514,
-          "avg_asym_risk": 0.011213772407802256,
-          "doc_crit_leak_rate": 0.2902155887230514,
-          "per_head_coverage": 0.8915146489773356,
-          "selective_acc": 0.9874216622007662,
-          "crit_leaks": 1704.0
+          "fw_asym_risk": 0.29519071310116085,
+          "avg_asym_risk": 0.011424359683066149,
+          "doc_crit_leak_rate": 0.29519071310116085,
+          "per_head_coverage": 0.8929624364947748,
+          "selective_acc": 0.9872062259103404,
+          "crit_leaks": 1736.0
         },
         "bonferroni_exact": {
-          "fw_asym_risk": 0.049014188317670904,
-          "avg_asym_risk": 0.0017702492826870933,
-          "doc_crit_leak_rate": 0.049014188317670904,
-          "per_head_coverage": 0.5458487983363606,
-          "selective_acc": 0.9967568870938573,
-          "crit_leaks": 269.0,
+          "fw_asym_risk": 0.056937534549474846,
+          "avg_asym_risk": 0.002059806786174945,
+          "doc_crit_leak_rate": 0.056937534549474846,
+          "per_head_coverage": 0.5492379372976388,
+          "selective_acc": 0.9962497004553079,
+          "crit_leaks": 313.0,
           "vacuous": false
         },
-        "joint_max_score_sym": {
-          "fw_asym_risk": 0.0880781278791229,
-          "avg_asym_risk": 0.003303587880702308,
-          "doc_crit_leak_rate": 0.0880781278791229,
-          "per_head_coverage": 0.7713219616204691,
-          "selective_acc": 0.995716979361301,
-          "crit_leaks": 502.0
+        "bonferroni_asym_crc": {
+          "fw_asym_risk": 0.08549843375714022,
+          "avg_asym_risk": 0.0031390665719023924,
+          "doc_crit_leak_rate": 0.08549843375714022,
+          "per_head_coverage": 0.6662981389349548,
+          "selective_acc": 0.9952887958280657,
+          "crit_leaks": 477.0
         },
-        "elkan_uncontrolled_R50": {
-          "fw_asym_risk": 0.11037405564768749,
-          "avg_asym_risk": 0.004132775277053884,
-          "doc_crit_leak_rate": 0.11037405564768749,
-          "per_head_coverage": 0.8075298112611545,
-          "selective_acc": 0.9948822009795533,
-          "crit_leaks": 628.0
+        "joint_max_score_sym": {
+          "fw_asym_risk": 0.09821264050119771,
+          "avg_asym_risk": 0.0036523730553581295,
+          "doc_crit_leak_rate": 0.09821264050119771,
+          "per_head_coverage": 0.769538550633078,
+          "selective_acc": 0.9952538140521311,
+          "crit_leaks": 555.0
+        },
+        "symmetric_fw_crc": {
+          "fw_asym_risk": 0.10005527915975677,
+          "avg_asym_risk": 0.003718181578878096,
+          "doc_crit_leak_rate": 0.10005527915975677,
+          "per_head_coverage": 0.7737305535812998,
+          "selective_acc": 0.9951944749219633,
+          "crit_leaks": 565.0,
+          "lambda_hat": 0.015785
+        },
+        "elkan_uncontrolled": {
+          "fw_asym_risk": 0.11682329095264418,
+          "avg_asym_risk": 0.004396009371133749,
+          "doc_crit_leak_rate": 0.11682329095264418,
+          "per_head_coverage": 0.8018242122719734,
+          "selective_acc": 0.9945174898639221,
+          "crit_leaks": 668.0
         },
         "amh_crc_uniform": {
-          "fw_asym_risk": 0.0880781278791229,
-          "avg_asym_risk": 0.003303587880702308,
-          "doc_crit_leak_rate": 0.0880781278791229,
-          "per_head_coverage": 0.771407512701045,
-          "selective_acc": 0.9957174543593243,
-          "crit_leaks": 502.0,
-          "lambda_hat": 0.014672
+          "fw_asym_risk": 0.10005527915975677,
+          "avg_asym_risk": 0.003718181578878096,
+          "doc_crit_leak_rate": 0.10005527915975677,
+          "per_head_coverage": 0.7737305535812998,
+          "selective_acc": 0.9951944749219633,
+          "crit_leaks": 565.0,
+          "lambda_hat": 0.015785
         },
         "amh_crc_miscal_weighted": {
-          "fw_asym_risk": 0.08863091947669062,
-          "avg_asym_risk": 0.003316749585406302,
-          "doc_crit_leak_rate": 0.08863091947669062,
-          "per_head_coverage": 0.7720721787885967,
-          "selective_acc": 0.9957040938962334,
-          "crit_leaks": 504.0,
-          "lambda_hat": 0.015299
+          "fw_asym_risk": 0.10484613967201031,
+          "avg_asym_risk": 0.003935349706493985,
+          "doc_crit_leak_rate": 0.10484613967201031,
+          "per_head_coverage": 0.7863394666877254,
+          "selective_acc": 0.9949953552209827,
+          "crit_leaks": 598.0,
+          "lambda_hat": 0.018181
+        },
+        "amh_crc_miscal_insample": {
+          "fw_asym_risk": 0.10355629261101898,
+          "avg_asym_risk": 0.003869541182974019,
+          "doc_crit_leak_rate": 0.10355629261101898,
+          "per_head_coverage": 0.7805417357656164,
+          "selective_acc": 0.9950424929178471,
+          "crit_leaks": 588.0,
+          "lambda_hat": 0.017015
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk": 0.07149437995209139,
+          "avg_asym_risk": 0.002632340940798652,
+          "doc_crit_leak_rate": 0.07149437995209139,
+          "per_head_coverage": 0.7164113295954092,
+          "selective_acc": 0.9963256570184544,
+          "crit_leaks": 400.0,
+          "lambda_hat": 0.011151
         }
       },
       "alpha_0.15": {
         "naive_per_head": {
-          "fw_asym_risk": 0.24562373318592223,
-          "avg_asym_risk": 0.009331648635131222,
-          "doc_crit_leak_rate": 0.24562373318592223,
-          "per_head_coverage": 0.8461067677485588,
-          "selective_acc": 0.9889710743480256,
-          "crit_leaks": 1418.0
+          "fw_asym_risk": 0.25870646766169153,
+          "avg_asym_risk": 0.00987785938034694,
+          "doc_crit_leak_rate": 0.25870646766169153,
+          "per_head_coverage": 0.8467385295743505,
+          "selective_acc": 0.9883342271134012,
+          "crit_leaks": 1501.0
         },
         "bonferroni_exact": {
-          "fw_asym_risk": 0.09415883545236779,
-          "avg_asym_risk": 0.0034944325989102105,
-          "doc_crit_leak_rate": 0.09415883545236779,
-          "per_head_coverage": 0.7428334517886757,
-          "selective_acc": 0.9952958060915325,
-          "crit_leaks": 531.0,
+          "fw_asym_risk": 0.09563294637921503,
+          "avg_asym_risk": 0.0035536602700781805,
+          "doc_crit_leak_rate": 0.09563294637921503,
+          "per_head_coverage": 0.7284345468425071,
+          "selective_acc": 0.9951215105248893,
+          "crit_leaks": 540.0,
           "vacuous": false
         },
-        "joint_max_score_sym": {
-          "fw_asym_risk": 0.14999078680670722,
-          "avg_asym_risk": 0.005685856432125088,
-          "doc_crit_leak_rate": 0.14999078680670722,
-          "per_head_coverage": 0.8520953433888757,
-          "selective_acc": 0.9933272063082614,
-          "crit_leaks": 864.0
+        "bonferroni_asym_crc": {
+          "fw_asym_risk": 0.12880044223327805,
+          "avg_asym_risk": 0.004797441364605543,
+          "doc_crit_leak_rate": 0.12880044223327805,
+          "per_head_coverage": 0.7895706651925557,
+          "selective_acc": 0.9939239873312219,
+          "crit_leaks": 729.0
         },
-        "elkan_uncontrolled_R50": {
-          "fw_asym_risk": 0.11037405564768749,
-          "avg_asym_risk": 0.004132775277053884,
-          "doc_crit_leak_rate": 0.11037405564768749,
-          "per_head_coverage": 0.8075298112611545,
-          "selective_acc": 0.9948822009795533,
-          "crit_leaks": 628.0
+        "joint_max_score_sym": {
+          "fw_asym_risk": 0.14280449603832687,
+          "avg_asym_risk": 0.005416041485693226,
+          "doc_crit_leak_rate": 0.14280449603832687,
+          "per_head_coverage": 0.8353536550053963,
+          "selective_acc": 0.9935164687994832,
+          "crit_leaks": 823.0
+        },
+        "symmetric_fw_crc": {
+          "fw_asym_risk": 0.14593698175787728,
+          "avg_asym_risk": 0.0055542393850851555,
+          "doc_crit_leak_rate": 0.14593698175787728,
+          "per_head_coverage": 0.8373344915633473,
+          "selective_acc": 0.993366761502067,
+          "crit_leaks": 844.0,
+          "lambda_hat": 0.027481
+        },
+        "elkan_uncontrolled": {
+          "fw_asym_risk": 0.11682329095264418,
+          "avg_asym_risk": 0.004396009371133749,
+          "doc_crit_leak_rate": 0.11682329095264418,
+          "per_head_coverage": 0.8018242122719734,
+          "selective_acc": 0.9945174898639221,
+          "crit_leaks": 668.0
         },
         "amh_crc_uniform": {
-          "fw_asym_risk": 0.156255758245808,
-          "avg_asym_risk": 0.0059096054120929735,
-          "doc_crit_leak_rate": 0.156255758245808,
-          "per_head_coverage": 0.8565439995788254,
-          "selective_acc": 0.9931006399963122,
-          "crit_leaks": 898.0,
-          "lambda_hat": 0.03259
+          "fw_asym_risk": 0.14593698175787728,
+          "avg_asym_risk": 0.0055542393850851555,
+          "doc_crit_leak_rate": 0.14593698175787728,
+          "per_head_coverage": 0.8373344915633473,
+          "selective_acc": 0.993366761502067,
+          "crit_leaks": 844.0,
+          "lambda_hat": 0.027481
         },
         "amh_crc_miscal_weighted": {
-          "fw_asym_risk": 0.1498065229408513,
-          "avg_asym_risk": 0.005672694727421095,
-          "doc_crit_leak_rate": 0.1498065229408513,
-          "per_head_coverage": 0.8521808944694517,
-          "selective_acc": 0.993343320926066,
-          "crit_leaks": 862.0,
-          "lambda_hat": 0.032304
+          "fw_asym_risk": 0.14722682881886862,
+          "avg_asym_risk": 0.005600305351549132,
+          "doc_crit_leak_rate": 0.14722682881886862,
+          "per_head_coverage": 0.8425662691831846,
+          "selective_acc": 0.9933532761085033,
+          "crit_leaks": 851.0,
+          "lambda_hat": 0.031125
+        },
+        "amh_crc_miscal_insample": {
+          "fw_asym_risk": 0.14206744057490325,
+          "avg_asym_risk": 0.0054028797809892335,
+          "doc_crit_leak_rate": 0.14206744057490325,
+          "per_head_coverage": 0.8356695359182922,
+          "selective_acc": 0.9935346694491476,
+          "crit_leaks": 821.0,
+          "lambda_hat": 0.027898
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk": 0.12437810945273632,
+          "avg_asym_risk": 0.004705309431677591,
+          "doc_crit_leak_rate": 0.12437810945273632,
+          "per_head_coverage": 0.8155584511305904,
+          "selective_acc": 0.9942305675023603,
+          "crit_leaks": 715.0,
+          "lambda_hat": 0.023513
+        }
+      }
+    },
+    "resplits_500": {
+      "alpha_0.05": {
+        "naive_per_head": {
+          "fw_asym_risk_mean_pct": 37.69,
+          "fw_asym_risk_std_pct": 0.83,
+          "fw_asym_risk_p95_pct": 38.97,
+          "frac_splits_le_alpha_pct": 0.0,
+          "per_head_cov_mean_pct": 93.45,
+          "per_head_cov_std_pct": 0.21,
+          "selective_acc_mean_pct": 98.38,
+          "doc_crit_leak_mean_pct": 37.69
+        },
+        "bonferroni_exact": {
+          "fw_asym_risk_mean_pct": 2.66,
+          "fw_asym_risk_std_pct": 0.51,
+          "fw_asym_risk_p95_pct": 3.54,
+          "frac_splits_le_alpha_pct": 100.0,
+          "per_head_cov_mean_pct": 38.79,
+          "per_head_cov_std_pct": 4.03,
+          "selective_acc_mean_pct": 99.75,
+          "doc_crit_leak_mean_pct": 2.66
+        },
+        "bonferroni_asym_crc": {
+          "fw_asym_risk_mean_pct": 2.71,
+          "fw_asym_risk_std_pct": 0.52,
+          "fw_asym_risk_p95_pct": 3.65,
+          "frac_splits_le_alpha_pct": 100.0,
+          "per_head_cov_mean_pct": 38.99,
+          "per_head_cov_std_pct": 4.02,
+          "selective_acc_mean_pct": 99.75,
+          "doc_crit_leak_mean_pct": 2.71
+        },
+        "joint_max_score_sym": {
+          "fw_asym_risk_mean_pct": 4.88,
+          "fw_asym_risk_std_pct": 0.71,
+          "fw_asym_risk_p95_pct": 6.14,
+          "frac_splits_le_alpha_pct": 60.6,
+          "per_head_cov_mean_pct": 62.09,
+          "per_head_cov_std_pct": 2.86,
+          "selective_acc_mean_pct": 99.71,
+          "doc_crit_leak_mean_pct": 4.88
+        },
+        "symmetric_fw_crc": {
+          "fw_asym_risk_mean_pct": 4.98,
+          "fw_asym_risk_std_pct": 0.72,
+          "fw_asym_risk_p95_pct": 6.32,
+          "frac_splits_le_alpha_pct": 54.8,
+          "per_head_cov_mean_pct": 62.61,
+          "per_head_cov_std_pct": 2.85,
+          "selective_acc_mean_pct": 99.71,
+          "doc_crit_leak_mean_pct": 4.98
+        },
+        "amh_crc_uniform": {
+          "fw_asym_risk_mean_pct": 4.98,
+          "fw_asym_risk_std_pct": 0.72,
+          "fw_asym_risk_p95_pct": 6.32,
+          "frac_splits_le_alpha_pct": 54.8,
+          "per_head_cov_mean_pct": 62.61,
+          "per_head_cov_std_pct": 2.85,
+          "selective_acc_mean_pct": 99.71,
+          "doc_crit_leak_mean_pct": 4.98
+        },
+        "amh_crc_miscal_weighted": {
+          "fw_asym_risk_mean_pct": 4.99,
+          "fw_asym_risk_std_pct": 0.73,
+          "fw_asym_risk_p95_pct": 6.19,
+          "frac_splits_le_alpha_pct": 53.8,
+          "per_head_cov_mean_pct": 63.44,
+          "per_head_cov_std_pct": 3.02,
+          "selective_acc_mean_pct": 99.71,
+          "doc_crit_leak_mean_pct": 4.99
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk_mean_pct": 3.49,
+          "fw_asym_risk_std_pct": 0.61,
+          "fw_asym_risk_p95_pct": 4.55,
+          "frac_splits_le_alpha_pct": 98.8,
+          "per_head_cov_mean_pct": 54.29,
+          "per_head_cov_std_pct": 3.75,
+          "selective_acc_mean_pct": 99.77,
+          "doc_crit_leak_mean_pct": 3.49
+        }
+      },
+      "alpha_0.10": {
+        "naive_per_head": {
+          "fw_asym_risk_mean_pct": 30.68,
+          "fw_asym_risk_std_pct": 0.65,
+          "fw_asym_risk_p95_pct": 31.71,
+          "frac_splits_le_alpha_pct": 0.0,
+          "per_head_cov_mean_pct": 89.29,
+          "per_head_cov_std_pct": 0.26,
+          "selective_acc_mean_pct": 98.67,
+          "doc_crit_leak_mean_pct": 30.68
+        },
+        "bonferroni_exact": {
+          "fw_asym_risk_mean_pct": 5.15,
+          "fw_asym_risk_std_pct": 0.73,
+          "fw_asym_risk_p95_pct": 6.41,
+          "frac_splits_le_alpha_pct": 100.0,
+          "per_head_cov_mean_pct": 58.26,
+          "per_head_cov_std_pct": 3.19,
+          "selective_acc_mean_pct": 99.68,
+          "doc_crit_leak_mean_pct": 5.15
+        },
+        "bonferroni_asym_crc": {
+          "fw_asym_risk_mean_pct": 7.76,
+          "fw_asym_risk_std_pct": 0.89,
+          "fw_asym_risk_p95_pct": 9.29,
+          "frac_splits_le_alpha_pct": 99.0,
+          "per_head_cov_mean_pct": 68.6,
+          "per_head_cov_std_pct": 2.33,
+          "selective_acc_mean_pct": 99.59,
+          "doc_crit_leak_mean_pct": 7.76
+        },
+        "joint_max_score_sym": {
+          "fw_asym_risk_mean_pct": 9.8,
+          "fw_asym_risk_std_pct": 1.03,
+          "fw_asym_risk_p95_pct": 11.5,
+          "frac_splits_le_alpha_pct": 59.8,
+          "per_head_cov_mean_pct": 77.01,
+          "per_head_cov_std_pct": 1.69,
+          "selective_acc_mean_pct": 99.53,
+          "doc_crit_leak_mean_pct": 9.8
+        },
+        "symmetric_fw_crc": {
+          "fw_asym_risk_mean_pct": 9.95,
+          "fw_asym_risk_std_pct": 1.05,
+          "fw_asym_risk_p95_pct": 11.87,
+          "frac_splits_le_alpha_pct": 52.0,
+          "per_head_cov_mean_pct": 77.3,
+          "per_head_cov_std_pct": 1.71,
+          "selective_acc_mean_pct": 99.52,
+          "doc_crit_leak_mean_pct": 9.95
+        },
+        "amh_crc_uniform": {
+          "fw_asym_risk_mean_pct": 9.95,
+          "fw_asym_risk_std_pct": 1.05,
+          "fw_asym_risk_p95_pct": 11.87,
+          "frac_splits_le_alpha_pct": 52.0,
+          "per_head_cov_mean_pct": 77.3,
+          "per_head_cov_std_pct": 1.71,
+          "selective_acc_mean_pct": 99.52,
+          "doc_crit_leak_mean_pct": 9.95
+        },
+        "amh_crc_miscal_weighted": {
+          "fw_asym_risk_mean_pct": 9.97,
+          "fw_asym_risk_std_pct": 1.03,
+          "fw_asym_risk_p95_pct": 11.72,
+          "frac_splits_le_alpha_pct": 53.4,
+          "per_head_cov_mean_pct": 77.74,
+          "per_head_cov_std_pct": 1.63,
+          "selective_acc_mean_pct": 99.52,
+          "doc_crit_leak_mean_pct": 9.97
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk_mean_pct": 7.77,
+          "fw_asym_risk_std_pct": 0.95,
+          "fw_asym_risk_p95_pct": 9.31,
+          "frac_splits_le_alpha_pct": 98.4,
+          "per_head_cov_mean_pct": 72.89,
+          "per_head_cov_std_pct": 2.03,
+          "selective_acc_mean_pct": 99.61,
+          "doc_crit_leak_mean_pct": 7.77
+        }
+      },
+      "alpha_0.15": {
+        "naive_per_head": {
+          "fw_asym_risk_mean_pct": 26.75,
+          "fw_asym_risk_std_pct": 0.67,
+          "fw_asym_risk_p95_pct": 27.81,
+          "frac_splits_le_alpha_pct": 0.0,
+          "per_head_cov_mean_pct": 84.65,
+          "per_head_cov_std_pct": 0.36,
+          "selective_acc_mean_pct": 98.79,
+          "doc_crit_leak_mean_pct": 26.75
+        },
+        "bonferroni_exact": {
+          "fw_asym_risk_mean_pct": 9.63,
+          "fw_asym_risk_std_pct": 0.93,
+          "fw_asym_risk_p95_pct": 11.22,
+          "frac_splits_le_alpha_pct": 100.0,
+          "per_head_cov_mean_pct": 74.36,
+          "per_head_cov_std_pct": 1.7,
+          "selective_acc_mean_pct": 99.52,
+          "doc_crit_leak_mean_pct": 9.63
+        },
+        "bonferroni_asym_crc": {
+          "fw_asym_risk_mean_pct": 12.37,
+          "fw_asym_risk_std_pct": 1.05,
+          "fw_asym_risk_p95_pct": 14.25,
+          "frac_splits_le_alpha_pct": 99.6,
+          "per_head_cov_mean_pct": 78.33,
+          "per_head_cov_std_pct": 1.23,
+          "selective_acc_mean_pct": 99.41,
+          "doc_crit_leak_mean_pct": 12.37
+        },
+        "joint_max_score_sym": {
+          "fw_asym_risk_mean_pct": 14.71,
+          "fw_asym_risk_std_pct": 1.21,
+          "fw_asym_risk_p95_pct": 16.81,
+          "frac_splits_le_alpha_pct": 65.2,
+          "per_head_cov_mean_pct": 83.84,
+          "per_head_cov_std_pct": 0.96,
+          "selective_acc_mean_pct": 99.33,
+          "doc_crit_leak_mean_pct": 14.71
+        },
+        "symmetric_fw_crc": {
+          "fw_asym_risk_mean_pct": 14.96,
+          "fw_asym_risk_std_pct": 1.25,
+          "fw_asym_risk_p95_pct": 17.21,
+          "frac_splits_le_alpha_pct": 55.0,
+          "per_head_cov_mean_pct": 84.08,
+          "per_head_cov_std_pct": 0.97,
+          "selective_acc_mean_pct": 99.32,
+          "doc_crit_leak_mean_pct": 14.96
+        },
+        "amh_crc_uniform": {
+          "fw_asym_risk_mean_pct": 14.96,
+          "fw_asym_risk_std_pct": 1.25,
+          "fw_asym_risk_p95_pct": 17.21,
+          "frac_splits_le_alpha_pct": 55.0,
+          "per_head_cov_mean_pct": 84.08,
+          "per_head_cov_std_pct": 0.97,
+          "selective_acc_mean_pct": 99.32,
+          "doc_crit_leak_mean_pct": 14.96
+        },
+        "amh_crc_miscal_weighted": {
+          "fw_asym_risk_mean_pct": 14.99,
+          "fw_asym_risk_std_pct": 1.23,
+          "fw_asym_risk_p95_pct": 17.14,
+          "frac_splits_le_alpha_pct": 51.8,
+          "per_head_cov_mean_pct": 84.3,
+          "per_head_cov_std_pct": 1.02,
+          "selective_acc_mean_pct": 99.32,
+          "doc_crit_leak_mean_pct": 14.99
+        },
+        "pac_amh_crc_delta05": {
+          "fw_asym_risk_mean_pct": 12.4,
+          "fw_asym_risk_std_pct": 1.18,
+          "fw_asym_risk_p95_pct": 14.3,
+          "frac_splits_le_alpha_pct": 98.4,
+          "per_head_cov_mean_pct": 81.47,
+          "per_head_cov_std_pct": 1.2,
+          "selective_acc_mean_pct": 99.43,
+          "doc_crit_leak_mean_pct": 12.4
         }
       }
     }
