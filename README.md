@@ -1,6 +1,7 @@
 # AMH-CRC: Finite-Sample Asymmetric Multi-Head Conformal Risk Control for Selective Abstention
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Lean 4 Verified](https://img.shields.io/badge/Lean%204.37.1-0%20sorry-brightgreen.svg)](formal/AmhCrcProofs.lean)
 
 Self-contained reference implementation, proofs, and reproducible benchmarks for **AMH-CRC** (*Asymmetric Multi-Head Conformal Risk Control*), a distribution-free post-hoc selective abstention framework for multi-head classifiers under asymmetric error costs and arbitrary cross-head dependence.
 
@@ -36,6 +37,7 @@ python exp3_real_datasets_amh_crc.py
 
 ## Repository Contents
 
+- `formal/AmhCrcProofs.lean` — Machine-checked **Lean 4.37.1** formal proofs (`0 sorry`, zero external dependencies) verifying Lemma 1, Theorem 1 core finite-sample inequality, Theorem 2 non-vacuity vs. Bonferroni, and Proposition 1 (`lean formal/AmhCrcProofs.lean`).
 - `amh_crc_core.py` — Exact single-sweep $O(n_{\text{cal}} Q \log(n_{\text{cal}} Q))$ left-continuous AMH-CRC calibration (`calibrate_amh_crc`), acceptance (`accept_amh_crc`), Elkan Bayes risk scores, and train-only `fit_miscalibration_weights`.
 - `test_amh_crc.py` — Deterministic unit tests for Theorem 1/2 boundary conditions and fail-fast invariants.
 - `exp1_monte_carlo.py` & `exp1_monte_carlo_results.json` — Correlated-head Monte Carlo verification.

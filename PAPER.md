@@ -80,6 +80,8 @@ $$\mathbb{E}\!\Big[ L_{\text{FW}}(X_{n+1}, Y_{n+1}; \hat{\lambda}) \Big] \le \al
 
 **Exact Single-Sweep $O(n Q \log(n Q))$ Calibration (`calibrate_amh_crc`).** Sorting the finite breakpoints $\mathcal{S} = \{v_q r_q(X_i) < \infty\}$ ascending and sweeping once with an $O(n)$ per-document maximum array `doc_state` evaluates the exact left-continuous empirical risk at every breakpoint and returns the exact supremum $\hat{\lambda}$ with strict `<= alpha` comparison and zero grid-discretization error.
 
+**Machine-Checked Formal Verification (Lean 4.37.1).** The algebraic and order-theoretic core of Lemma 1 (`lemma1_zero_boundary`, `lemma1_monotone`, `lemma1_bounded`), Theorem 1 (`theorem1_empirical_implies_oracle`, `theorem1_monotone_domination`), Theorem 2 (`theorem2_amh_nonvacuous`, `theorem2_bonferroni_vacuous_contractnli_q17`, `theorem2_bonferroni_vacuous_q100_n500`), and Proposition 1 (`proposition1_binary_reduction`) is mechanically verified with **zero `sorry`** in `formal/AmhCrcProofs.lean` (`lean formal/AmhCrcProofs.lean`).
+
 ---
 
 ## 4. Empirical Validation
